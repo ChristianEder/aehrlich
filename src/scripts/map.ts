@@ -16,6 +16,13 @@ type Point = {
 export const FILTER_EVENT = 'restaurants:filter';
 export type FilterDetail = { ids: string[] };
 
+// Letzter Filterstand. Wird gemerkt, damit eine später geladene Karte
+// gleich nur die gefilterten Restaurants zeigt.
+let lastFilter: string[] | null = null;
+document.addEventListener(FILTER_EVENT, (event) => {
+  lastFilter = (event as CustomEvent<FilterDetail>).detail.ids;
+});
+
 function tapSize(): number {
   const value = getComputedStyle(document.documentElement).getPropertyValue('--tap-min');
   return Number.parseInt(value, 10) || 44;
@@ -42,10 +49,9 @@ function popup(point: Point, root: HTMLElement): HTMLElement {
   return wrap;
 }
 
-function initMap(root: HTMLElement) {
-  const canvas = root.querySelector<HTMLElement>('.map__canvas');
+function initMap(root: HTMLElement, canvas: HTMLElement) {
   const data = root.querySelector('script[type="application/json"]');
-  if (!canvas || !data?.textContent) return;
+  if (!data?.textContent) return;
 
   const points: Point[] = JSON.parse(data.textContent);
   const tap = tapSize();
@@ -88,10 +94,8 @@ function initMap(root: HTMLElement) {
     }
     map.fitBounds(L.latLngBounds(visible.map((m) => m.getLatLng())), { padding: [tap, tap] });
   };
-  fit([...markers.values()]);
 
-  document.addEventListener(FILTER_EVENT, (event) => {
-    const { ids } = (event as CustomEvent<FilterDetail>).detail;
+  const applyFilter = (ids: string[]) => {
     const visible = new Set(ids);
     const shown: L.Marker[] = [];
     for (const [id, marker] of markers) {
@@ -103,9 +107,41 @@ function initMap(root: HTMLElement) {
       }
     }
     fit(shown);
+  };
+
+  // Ein Filter, der vor dem Laden gesetzt wurde, gilt sofort.
+  if (lastFilter) applyFilter(lastFilter);
+  else fit([...markers.values()]);
+
+  document.addEventListener(FILTER_EVENT, (event) => {
+    applyFilter((event as CustomEvent<FilterDetail>).detail.ids);
   });
+
+  return map;
 }
 
+/**
+ * Zeigt zuerst den Hinweis mit „Karte laden“. Erst nach dem Klick lädt Leaflet
+ * die Kacheln von OpenStreetMap. Die Einwilligung gilt nur für diesen Seitenaufruf;
+ * es wird nichts im Browser gespeichert.
+ */
 export function initMaps() {
-  document.querySelectorAll<HTMLElement>('[data-map]').forEach(initMap);
+  document.querySelectorAll<HTMLElement>('[data-map]').forEach((root) => {
+    const consent = root.querySelector<HTMLElement>('[data-map-consent]');
+    const button = root.querySelector<HTMLButtonElement>('[data-map-load]');
+    const canvas = root.querySelector<HTMLElement>('.map__canvas');
+    if (!consent || !button || !canvas) return;
+
+    consent.hidden = false;
+    button.addEventListener(
+      'click',
+      () => {
+        consent.hidden = true;
+        canvas.hidden = false;
+        const map = initMap(root, canvas);
+        map?.getContainer().focus();
+      },
+      { once: true },
+    );
+  });
 }

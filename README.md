@@ -55,10 +55,16 @@ Farben, Schriften, Abstände, Radien und Schatten kommen nur aus den Variablen i
 
 Abweichung: Die Schriften (Fraunces, Atkinson Hyperlegible Next) liegen auf dem eigenen Server statt bei Google Fonts. Es sind dieselben Schriften, aber beim Laden gehen keine IP-Adressen an Google.
 
+## Datenschutz
+
+- Keine Cookies, kein localStorage, kein Tracking.
+- Die Karte lädt erst nach Klick auf „Karte laden“ (Einwilligung, gilt nur für den Seitenaufruf). Vorher geht keine Anfrage an `tile.openstreetmap.org`.
+- Wer einen neuen Dienst einbindet (Statistik, Formular, eingebettete Inhalte), muss `src/pages/datenschutz.astro` anpassen.
+
 ## Vor dem Livegang
 
-1. Platzhalter in `src/pages/impressum.astro` und `src/pages/datenschutz.astro` ausfüllen und rechtlich prüfen lassen.
-2. In GitHub unter Settings → Pages als Quelle „GitHub Actions“ wählen.
+1. Impressum und Datenschutz (`src/pages/impressum.astro`, `src/pages/datenschutz.astro`) sind ausgefüllt. Empfehlung: rechtlich prüfen lassen.
+2. Repo öffentlich machen (GitHub Pages ist im kostenlosen Plan nur für öffentliche Repos verfügbar) und unter Settings → Pages als Quelle „GitHub Actions“ wählen.
 3. Unter Actions → „Build und Veröffentlichen“ → „Run workflow“ starten. Danach liegt die Seite unter https://christianeder.github.io/aehrlich/.
 4. Automatisch bei jedem Push veröffentlichen: In `.github/workflows/pages.yml` die Zeile `if: github.event_name == 'workflow_dispatch'` entfernen.
 

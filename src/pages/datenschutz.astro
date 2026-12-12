@@ -1,60 +1,145 @@
 ---
 import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
 /*
- * TODO vor dem Livegang: Verantwortlichen eintragen und Text rechtlich prüfen lassen.
- * Stand der Technik: keine Cookies, kein Tracking, Schriften selbst gehostet,
- * Kartenkacheln von der OpenStreetMap Foundation, Hosting bei GitHub Pages.
+ * Stand der Technik dieser Seite:
+ * - keine Cookies, kein localStorage, kein Tracking, keine Nutzerkonten
+ * - Schriften und Skripte liegen auf GitHub Pages (kein Google Fonts, kein externes CDN)
+ * - Kartenkacheln von der OpenStreetMap Foundation erst nach Klick auf „Karte laden“
+ * Bei jeder technischen Änderung (neue Dienste, Formulare, Statistik) diese Seite anpassen.
  */
+const email = 'christian.johann.eder@googlemail.com';
 ---
 
 <Base title="Datenschutz">
   <section class="section">
     <div class="container stack-lg reading">
-      <h1 class="text-h1">Datenschutz</h1>
-
-      <div class="note">
-        <Icon name="Info" />
-        <p>Entwurf: Diese Seite muss vor dem Livegang ausgefüllt und geprüft werden.</p>
+      <div class="stack-sm">
+        <h1 class="text-h1">Datenschutz</h1>
+        <p class="text-small muted">Stand: Dezember 2026</p>
       </div>
 
       <section class="stack-sm">
         <h2 class="text-h2">Kurz gesagt</h2>
         <p>
-          Ährlich setzt keine Cookies, nutzt kein Tracking und hat keine Nutzerkonten. Die Schriften liegen auf
-          unserem eigenen Server.
+          Ährlich setzt keine Cookies, speichert nichts in deinem Browser, nutzt kein Tracking und hat keine
+          Nutzerkonten. Die Schriften liegen auf unserem eigenen Server. Daten an andere gehen nur an unseren Hoster
+          GitHub und, wenn du die Karte lädst, an OpenStreetMap.
         </p>
       </section>
 
       <section class="stack-sm">
         <h2 class="text-h2">Verantwortlich</h2>
-        <p>[Vorname Nachname], [Anschrift], [E-Mail-Adresse]</p>
-      </section>
-
-      <section class="stack-sm">
-        <h2 class="text-h2">Hosting</h2>
         <p>
-          Die Website liegt bei GitHub Pages (GitHub Inc., USA). Beim Aufruf verarbeitet GitHub technisch nötige Daten
-          wie deine IP-Adresse, um die Seite auszuliefern und vor Missbrauch zu schützen.
+          Christian Eder<br />Institutstraße 10b<br />81241 München<br />E-Mail:{' '}
+          <a href={`mailto:${email}`}>{email}</a>
         </p>
       </section>
 
       <section class="stack-sm">
-        <h2 class="text-h2">Karte</h2>
+        <h2 class="text-h2">Hosting bei GitHub Pages</h2>
         <p>
-          Die Karten laden Kacheln von den Servern der OpenStreetMap Foundation (Vereinigtes Königreich). Dabei wird
-          deine IP-Adresse an diese Server übertragen. Es gilt die Datenschutzerklärung der OpenStreetMap Foundation.
-          Die Karte wird nur auf Seiten mit Restaurants geladen.
+          Die Website liegt bei GitHub Pages. Anbieter ist GitHub, Inc. (USA); in Europa ist GitHub B.V., Prins
+          Bernhardplein 200, 1097 JB Amsterdam, Niederlande, zuständig.
+        </p>
+        <p>
+          Wenn du eine Seite aufrufst, verarbeitet GitHub technisch nötige Daten: deine IP-Adresse, Datum und Uhrzeit,
+          die aufgerufene Seite, die Seite, von der du kommst, sowie Angaben zu Browser und Gerät. GitHub braucht diese
+          Daten, um die Seite auszuliefern und den Dienst vor Missbrauch zu schützen. Wir selbst bekommen diese Daten
+          nicht.
+        </p>
+        <p>
+          Rechtsgrundlage ist unser berechtigtes Interesse, die Website sicher und zuverlässig bereitzustellen (Art. 6
+          Abs. 1 lit. f DSGVO). Dabei können Daten in die USA übertragen werden. GitHub stützt solche Übermittlungen
+          auf die Standardvertragsklauseln der EU-Kommission und auf das EU-US Data Privacy Framework. Mehr dazu in der{' '}
+          <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener"
+            >Datenschutzerklärung von GitHub</a
+          >.
+        </p>
+      </section>
+
+      <section class="stack-sm" id="karte">
+        <h2 class="text-h2">Karte von OpenStreetMap</h2>
+        <p>
+          Die Karte lädt erst, wenn du auf „Karte laden“ klickst. Vorher geht keine Anfrage an OpenStreetMap. Ohne
+          Karte kannst du alle Restaurants in der Liste darunter ansehen.
+        </p>
+        <p>
+          Nach dem Klick lädt dein Browser Kartenbilder von den Servern der OpenStreetMap Foundation, St John’s
+          Innovation Centre, Cowley Road, Cambridge, CB4 0WS, Vereinigtes Königreich. Dabei werden deine IP-Adresse,
+          Angaben zu Browser und Gerät, die angefragten Kartenausschnitte und die Adresse unserer Seite übertragen.
+        </p>
+        <p>
+          Die Kartenbilder kommen über ein weltweites Netz von Servern des Anbieters Fastly, Inc. (USA). Dabei können
+          Daten auch in Länder außerhalb der EU gehen, etwa in die USA. Für das Vereinigte Königreich gilt ein
+          Angemessenheitsbeschluss der EU-Kommission.
+        </p>
+        <p>
+          Rechtsgrundlage ist deine Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO). Sie gilt nur für die
+          Seite, auf der du geklickt hast. Wir speichern deine Entscheidung nicht. Rufst du eine andere Seite auf,
+          lädt die Karte dort erst nach einem neuen Klick. Mehr dazu in der{' '}
+          <a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener"
+            >Datenschutzerklärung der OpenStreetMap Foundation</a
+          >.
+        </p>
+      </section>
+
+      <section class="stack-sm">
+        <h2 class="text-h2">Kontakt per E-Mail</h2>
+        <p>
+          Wenn du uns schreibst, verarbeiten wir deine E-Mail-Adresse und den Inhalt deiner Nachricht, um zu
+          antworten. Rechtsgrundlage ist unser berechtigtes Interesse, Anfragen zu beantworten (Art. 6 Abs. 1 lit. f
+          DSGVO). Wir löschen deine Nachricht, wenn sie erledigt ist und keine gesetzliche Pflicht zur Aufbewahrung
+          besteht.
+        </p>
+        <p>
+          Unsere E-Mails laufen über Google (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland).
         </p>
       </section>
 
       <section class="stack-sm">
         <h2 class="text-h2">Links zu anderen Seiten</h2>
         <p>
-          Wir verlinken Quellen wie Restaurant-Websites und Bewertungsplattformen. Für diese Seiten gelten deren
-          eigene Datenschutzerklärungen.
+          Wir verlinken Quellen wie Restaurant-Websites, Stadtmagazine und Bewertungsplattformen. Erst wenn du einen
+          Link öffnest, verbindet sich dein Browser mit der anderen Seite. Dort gilt deren Datenschutzerklärung.
+        </p>
+      </section>
+
+      <section class="stack-sm">
+        <h2 class="text-h2">Deine Rechte</h2>
+        <p>Du hast das Recht,</p>
+        <ul class="stack-sm rights">
+          <li>Auskunft über deine Daten zu bekommen, die wir verarbeiten (Art. 15 DSGVO),</li>
+          <li>falsche Daten berichtigen zu lassen (Art. 16 DSGVO),</li>
+          <li>deine Daten löschen zu lassen (Art. 17 DSGVO),</li>
+          <li>die Verarbeitung einschränken zu lassen (Art. 18 DSGVO),</li>
+          <li>deine Daten in einem gängigen Format zu bekommen (Art. 20 DSGVO),</li>
+          <li>
+            einer Verarbeitung auf Grundlage unseres berechtigten Interesses zu widersprechen (Art. 21 DSGVO),
+          </li>
+          <li>eine Einwilligung jederzeit für die Zukunft zu widerrufen (Art. 7 Abs. 3 DSGVO).</li>
+        </ul>
+        <p>Schreib uns dafür einfach eine E-Mail.</p>
+        <p>
+          Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO). Für uns zuständig
+          ist das Bayerische Landesamt für Datenschutzaufsicht (<a href="https://www.lda.bayern.de" rel="noopener"
+            >www.lda.bayern.de</a
+          >).
+        </p>
+      </section>
+
+      <section class="stack-sm">
+        <h2 class="text-h2">Sonstiges</h2>
+        <p>
+          Du musst uns keine Daten geben, um Ährlich zu nutzen. Wir treffen keine automatisierten Entscheidungen über
+          dich und erstellen keine Profile.
         </p>
       </section>
     </div>
   </section>
 </Base>
+
+<style>
+  .rights {
+    padding-left: var(--space-md);
+  }
+</style>

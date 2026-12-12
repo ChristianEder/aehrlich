@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
+import { url } from '../lib/format';
 /*
- * TODO vor dem Livegang: Platzhalter in eckigen Klammern durch echte Angaben ersetzen
- * (Pflichtangaben nach § 5 DDG). Rechtlich prüfen lassen.
+ * Ährlich ist nicht kommerziell (keine Werbung, keine Affiliate-Links), darum
+ * gilt § 18 MStV. Kommt Werbung o. Ä. dazu, gelten zusätzlich die Angaben nach § 5 DDG.
  */
+const email = 'christian.johann.eder@googlemail.com';
 ---
 
 <Base title="Impressum">
@@ -12,24 +13,28 @@ import Icon from '../components/Icon.astro';
     <div class="container stack-lg reading">
       <h1 class="text-h1">Impressum</h1>
 
-      <div class="note">
-        <Icon name="Info" />
-        <p>Entwurf: Diese Seite enthält noch Platzhalter und muss vor dem Livegang ausgefüllt werden.</p>
-      </div>
-
       <section class="stack-sm">
-        <h2 class="text-h2">Angaben gemäß § 5 DDG</h2>
-        <p>[Vorname Nachname]<br />[Straße Hausnummer]<br />[PLZ Ort]</p>
+        <h2 class="text-h2">Angaben gemäß § 18 Abs. 1 MStV</h2>
+        <p>Christian Eder<br />Institutstraße 10b<br />81241 München</p>
       </section>
 
       <section class="stack-sm">
         <h2 class="text-h2">Kontakt</h2>
-        <p>E-Mail: [E-Mail-Adresse]</p>
+        <p>E-Mail: <a href={`mailto:${email}`}>{email}</a></p>
       </section>
 
       <section class="stack-sm">
-        <h2 class="text-h2">Verantwortlich für den Inhalt</h2>
-        <p>[Vorname Nachname], Anschrift wie oben</p>
+        <h2 class="text-h2">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+        <p>Christian Eder, Anschrift wie oben</p>
+      </section>
+
+      <section class="stack-sm">
+        <h2 class="text-h2">Hinweis zu den Einstufungen</h2>
+        <p>
+          Die Sicherheitsstufen der Restaurants sind unsere Einschätzung auf Grundlage der Quellen, die wir bei jedem
+          Eintrag nennen. Sie sind keine Garantie und ersetzen keine ärztliche Beratung. Wie wir einstufen, steht unter{' '}
+          <a href={url('/so-pruefen-wir/')}>So prüfen wir</a>.
+        </p>
       </section>
     </div>
   </section>

@@ -1,0 +1,28 @@
+---
+/**
+ * Lucide-Icon (Outline, 1,75px Strich) als Inline-SVG.
+ * Größen laut Design System: 20px im Text, 24px in Navigation und großen Badges.
+ * Icons sind dekorativ (aria-hidden); die Bedeutung steht immer auch als Wort daneben.
+ */
+import * as icons from 'lucide-static';
+
+interface Props {
+  name: string;
+  size?: 20 | 24;
+  class?: string;
+}
+
+const { name, size = 20, class: className } = Astro.props;
+const raw = (icons as unknown as Record<string, string>)[name];
+if (typeof raw !== 'string') throw new Error(`Unbekanntes Lucide-Icon: ${name}`);
+
+// 1,75px Strich unabhängig von der Größe (Lucide zeichnet auf 24er-Raster)
+const stroke = ((1.75 * 24) / size).toFixed(2);
+const svg = raw
+  .replace(/\swidth="24"/, ` width="${size}"`)
+  .replace(/\sheight="24"/, ` height="${size}"`)
+  .replace(/stroke-width="2"/, `stroke-width="${stroke}"`)
+  .replace(/class="lucide/, `aria-hidden="true" focusable="false" class="${className ?? ''} lucide`);
+---
+
+<Fragment set:html={svg} />

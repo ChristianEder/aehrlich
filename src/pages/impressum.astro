@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+/*
+ * TODO vor dem Livegang: Platzhalter in eckigen Klammern durch echte Angaben ersetzen
+ * (Pflichtangaben nach § 5 DDG). Rechtlich prüfen lassen.
+ */
+---
+
+<Base title="Impressum">
+  <section class="section">
+    <div class="container stack-lg reading">
+      <h1 class="text-h1">Impressum</h1>
+
+      <div class="note">
+        <Icon name="Info" />
+        <p>Entwurf: Diese Seite enthält noch Platzhalter und muss vor dem Livegang ausgefüllt werden.</p>
+      </div>
+
+      <section class="stack-sm">
+        <h2 class="text-h2">Angaben gemäß § 5 DDG</h2>
+        <p>[Vorname Nachname]<br />[Straße Hausnummer]<br />[PLZ Ort]</p>
+      </section>
+
+      <section class="stack-sm">
+        <h2 class="text-h2">Kontakt</h2>
+        <p>E-Mail: [E-Mail-Adresse]</p>
+      </section>
+
+      <section class="stack-sm">
+        <h2 class="text-h2">Verantwortlich für den Inhalt</h2>
+        <p>[Vorname Nachname], Anschrift wie oben</p>
+      </section>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import SafetyBadge from '../components/SafetyBadge.astro';
+import RestaurantCard from '../components/RestaurantCard.astro';
+import Icon from '../components/Icon.astro';
+import { LEVELS, LEVEL_ORDER } from '../lib/levels';
+import { restaurants } from '../lib/restaurants';
+import { url } from '../lib/format';
+
+const highlights = restaurants.filter((r) => r.level === 'safe').slice(0, 3);
+---
+
+<Base title="Ährlich">
+  <section class="section">
+    <div class="container hero stack-lg">
+      <div class="stack reading">
+        <h1 class="text-display">Sicher essen mit Zöliakie</h1>
+        <p class="text-h2 hero__tagline">ährlich geprüft.</p>
+        <p>
+          Ährlich zeigt dir geprüfte Restaurants in München und hilft dir beim Einkaufen. Bei jedem Eintrag siehst
+          du, was wir geprüft haben, woher die Angaben stammen und wann wir geprüft haben.
+        </p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--primary text-label" href={url('/restaurants/')}>
+          <Icon name="MapPin" />
+          Restaurant finden
+        </a>
+        <a class="btn btn--secondary text-label" href={url('/einkaufen/')}>
+          <Icon name="ShoppingBasket" />
+          Einkaufshilfe öffnen
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" aria-labelledby="stufen">
+    <div class="container stack-lg">
+      <div class="stack-sm reading">
+        <h2 id="stufen" class="text-h2">Drei Stufen, klar erklärt</h2>
+        <p>Jedes Restaurant bekommt eine Stufe. Daneben steht immer, warum sie gilt.</p>
+      </div>
+      <ul role="list" class="grid">
+        {
+          LEVEL_ORDER.map((level) => (
+            <li class="card stack-sm">
+              <SafetyBadge level={level} size="lg" />
+              <p>{LEVELS[level].summary}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p><a href={url('/so-pruefen-wir/')}>Prüfkriterien lesen</a></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="geprueft">
+    <div class="container stack-lg">
+      <div class="stack-sm reading">
+        <h2 id="geprueft" class="text-h2">Komplett glutenfrei in München</h2>
+        <p>Hier ist das ganze Angebot glutenfrei. Alle anderen Orte findest du auf der Karte.</p>
+      </div>
+      <ul role="list" class="grid">
+        {
+          highlights.map((r) => (
+            <li>
+              <RestaurantCard restaurant={r} />
+            </li>
+          ))
+        }
+      </ul>
+      <p><a href={url('/restaurants/')}>Alle {restaurants.length} Restaurants ansehen</a></p>
+    </div>
+  </section>
+
+  <section class="section band" aria-labelledby="einkaufen">
+    <div class="container stack reading">
+      <h2 id="einkaufen" class="text-h2">Im Supermarkt</h2>
+      <p>
+        Nudeln, Mehl, Sojasauce: Für viele Lebensmittel gibt es eine glutenfreie Alternative. Wir zeigen dir, wozu du
+        greifen kannst und worauf du auf dem Etikett achten musst.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn--secondary text-label" href={url('/einkaufen/')}>Alternativen ansehen</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero__tagline {
+    color: var(--ink-muted);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: var(--space-xs);
+    text-underline-offset: var(--space-xs);
+    width: fit-content;
+  }
+</style>

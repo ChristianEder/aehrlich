@@ -1,0 +1,58 @@
+{
+  "name": "Palmtreeclub",
+  "level": "safe",
+  "levelReason": "Laut eigener Website ist das ganze Angebot glutenfrei.",
+  "category": "Restaurant & Café",
+  "district": "Maxvorstadt",
+  "address": {
+    "street": "Augustenstraße 43",
+    "postalCode": "80333",
+    "city": "München"
+  },
+  "geo": { "lat": 48.148498, "lng": 11.56225 },
+  "website": "http://palmtreeclub.de/",
+  "summary": "Frühstück, Bowls und warme Gerichte, alles ohne Gluten und vieles auch vegan.",
+  "features": ["komplett-glutenfrei"],
+  "facts": [
+    {
+      "text": "Auf der eigenen Website beschreibt der Betrieb sein ganzes Angebot als glutenfrei.",
+      "sources": ["website"]
+    },
+    {
+      "text": "Ein Münchner Stadtmagazin berichtet ebenfalls: Alles ist glutenfrei, vieles vegan.",
+      "sources": ["mitvergnuegen"]
+    },
+    {
+      "text": "Gäste auf einer Plattform für glutenfreies Essen bestätigen, dass der Betrieb komplett glutenfrei arbeitet.",
+      "sources": ["fmgf"]
+    },
+    {
+      "text": "Wie der Betrieb Zutaten und Lieferanten prüft, steht nicht auf der Website.",
+      "sources": ["website"]
+    }
+  ],
+  "verification": { "date": "2026-12-12", "method": "online" },
+  "sources": [
+    {
+      "id": "website",
+      "title": "Website von Palmtreeclub",
+      "url": "http://palmtreeclub.de/",
+      "kind": "betrieb",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "mitvergnuegen",
+      "title": "Mit Vergnügen München: Alles glutenfrei, vieles vegan im The Palmtree Club",
+      "url": "https://muenchen.mitvergnuegen.com/2021/palmtree-club-glutenfrei/",
+      "kind": "presse",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "fmgf",
+      "title": "Find Me Gluten Free: Palmtreeclub",
+      "url": "https://www.findmeglutenfree.com/biz/palmtreeclub/6219800838275072",
+      "kind": "community",
+      "accessed": "2026-12-12"
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+---
+import Base from '../../layouts/Base.astro';
+import SafetyBadge from '../../components/SafetyBadge.astro';
+import RestaurantMap from '../../components/RestaurantMap.astro';
+import Icon from '../../components/Icon.astro';
+import { restaurants, type Restaurant } from '../../lib/restaurants';
+import { FEATURES, SOURCE_KINDS } from '../../lib/levels';
+import { formatDate, url, verifiedText } from '../../lib/format';
+
+export function getStaticPaths() {
+  return restaurants.map((restaurant) => ({ params: { id: restaurant.id }, props: { restaurant } }));
+}
+
+interface Props {
+  restaurant: Restaurant;
+}
+
+const { restaurant: r } = Astro.props;
+const sourceById = new Map(r.sources.map((s) => [s.id, s]));
+const address = `${r.address.street}, ${r.address.postalCode} ${r.address.city}`;
+const osmRoute = `https://www.openstreetmap.org/?mlat=${r.geo.lat}&mlon=${r.geo.lng}#map=18/${r.geo.lat}/${r.geo.lng}`;
+---
+
+<Base title={r.name} description={`${r.name} in München: ${r.levelReason}`}>
+  <article class="section">
+    <div class="container stack-lg">
+      <p class="text-small">
+        <a class="back-link" href={url('/restaurants/')}>
+          <Icon name="ChevronLeft" />
+          Alle Restaurants
+        </a>
+      </p>
+
+      <header class="stack reading">
+        <div class="stack-sm">
+          <h1 class="text-h1">{r.name}</h1>
+          <p class="muted">{r.category} · {r.district}</p>
+        </div>
+        <div class="level stack-sm">
+          <SafetyBadge level={r.level} size="lg" />
+          <p class="text-small muted">{r.levelReason} {verifiedText(r.verification)}.</p>
+        </div>
+        <p>{r.summary}</p>
+        {
+          r.features.length > 0 && (
+            <ul role="list" class="features" aria-label="Merkmale">
+              {r.features.map((f) => (
+                <li class="feature text-small">
+                  <Icon name="Check" />
+                  {FEATURES[f]}
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </header>
+
+      <div class="detail-grid">
+        <div class="stack-lg">
+          <section class="stack" aria-labelledby="wissen">
+            <h2 id="wissen" class="text-h2">Was wir wissen</h2>
+            <ul role="list" class="facts stack">
+              {
+                r.facts.map((fact) => (
+                  <li class="card stack-sm">
+                    <p>{fact.text}</p>
+                    <p class="text-small muted">
+                      {fact.sources.length === 0 ? (
+                        'Unsere Einschätzung, ohne eigene Quelle.'
+                      ) : (
+                        <>
+                          {fact.sources.length === 1 ? 'Quelle: ' : 'Quellen: '}
+                          {fact.sources.map((id, i) => {
+                            const s = sourceById.get(id)!;
+                            return (
+                              <>
+                                {i > 0 && ', '}
+                                <a href={s.url} rel="noopener" target="_blank" title={s.title}>
+                                  {SOURCE_KINDS[s.kind]}
+                                </a>
+                              </>
+                            );
+                          })}
+                        </>
+                      )}
+                    </p>
+                  </li>
+                ))
+              }
+            </ul>
+          </section>
+
+          <div class="note">
+            <Icon name="Info" />
+            <p>
+              Sag bei der Bestellung, dass du Zöliakie hast, und frag nach Fritteuse und Zubereitung. Küchen und Abläufe
+              ändern sich.
+            </p>
+          </div>
+
+          <section class="stack" aria-labelledby="quellen">
+            <h2 id="quellen" class="text-h2">Quellen</h2>
+            <ul role="list" class="stack">
+              {
+                r.sources.map((s) => (
+                  <li class="source">
+                    <a href={s.url} rel="noopener" target="_blank">
+                      {s.title}
+                      <span class="visually-hidden"> (öffnet in neuem Tab)</span>
+                    </a>
+                    <p class="text-small muted">
+                      {SOURCE_KINDS[s.kind]} · abgerufen am {formatDate(s.accessed)}
+                    </p>
+                  </li>
+                ))
+              }
+            </ul>
+          </section>
+        </div>
+
+        <aside class="stack" aria-labelledby="adresse">
+          <h2 id="adresse" class="text-h2">Adresse</h2>
+          <p class="address">
+            <Icon name="MapPin" />
+            <span>{address}</span>
+          </p>
+          <RestaurantMap restaurants={[r]} label={`Karte: ${r.name}`} size="small" />
+          <div class="btn-row">
+            <a class="btn btn--secondary text-label" href={osmRoute} rel="noopener" target="_blank">
+              <Icon name="Map" />
+              Auf OpenStreetMap öffnen
+            </a>
+            {
+              r.website && (
+                <a class="btn btn--secondary text-label" href={r.website} rel="noopener" target="_blank">
+                  <Icon name="Globe" />
+                  Website öffnen
+                </a>
+              )
+            }
+          </div>
+        </aside>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: var(--tap-min);
+  }
+  .level {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-md);
+  }
+  .feature,
+  .address {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+  .feature :global(svg) {
+    color: var(--brand);
+  }
+  .address :global(svg) {
+    flex: none;
+    color: var(--ink-muted);
+  }
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+  @media (min-width: 1040px) {
+    .detail-grid {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      align-items: start;
+    }
+  }
+  .source a {
+    display: inline-flex;
+    min-height: var(--tap-min);
+    align-items: center;
+  }
+</style>

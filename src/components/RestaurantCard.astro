@@ -1,0 +1,53 @@
+---
+import SafetyBadge from './SafetyBadge.astro';
+import Icon from './Icon.astro';
+import type { Restaurant } from '../lib/restaurants';
+import { url, verifiedText } from '../lib/format';
+
+interface Props {
+  restaurant: Restaurant;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { restaurant: r, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+---
+
+<article class="card card--link restaurant-card stack-sm">
+  <Heading class="text-h3">
+    <a class="card__link" href={url(`/restaurants/${r.id}/`)}>{r.name}</a>
+  </Heading>
+  <p class="text-small muted">{r.category} · {r.district}</p>
+  <div class="restaurant-card__level">
+    <SafetyBadge level={r.level} />
+    <p class="text-small muted">{r.levelReason} {verifiedText(r.verification)}.</p>
+  </div>
+  <p class="text-small restaurant-card__address">
+    <Icon name="MapPin" />
+    <span>{r.address.street}, {r.address.postalCode} {r.address.city}</span>
+  </p>
+</article>
+
+<style>
+  .restaurant-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .restaurant-card__level {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-xs);
+  }
+  .restaurant-card__address {
+    display: flex;
+    gap: var(--space-xs);
+    margin-top: auto;
+    padding-top: var(--space-sm);
+    color: var(--ink-muted);
+  }
+  .restaurant-card__address :global(svg) {
+    flex: none;
+  }
+</style>

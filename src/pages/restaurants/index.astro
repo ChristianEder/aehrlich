@@ -1,0 +1,92 @@
+---
+import Base from '../../layouts/Base.astro';
+import RestaurantCard from '../../components/RestaurantCard.astro';
+import RestaurantMap from '../../components/RestaurantMap.astro';
+import Icon from '../../components/Icon.astro';
+import { LEVELS, LEVEL_ORDER, FEATURES } from '../../lib/levels';
+import { restaurants } from '../../lib/restaurants';
+import { url } from '../../lib/format';
+---
+
+<Base
+  title="Restaurants in München"
+  description="Geprüfte Restaurants für Menschen mit Zöliakie in München, nach Sicherheitsstufe gefiltert."
+>
+  <section class="section">
+    <div class="container stack-lg">
+      <div class="stack-sm reading">
+        <h1 class="text-h1">Restaurants in München</h1>
+        <p>
+          Jeder Eintrag ist geprüft. Neben jeder Stufe steht, warum sie gilt und wann wir geprüft haben. Sag trotzdem
+          bei jeder Bestellung, dass du Zöliakie hast.
+        </p>
+        <p class="text-small"><a href={url('/so-pruefen-wir/')}>So prüfen wir</a></p>
+      </div>
+
+      <div class="filter stack-sm" data-filter hidden>
+        <h2 class="text-label filter__title">
+          <Icon name="ListFilter" />
+          Filter
+        </h2>
+        <div class="filter__chips" role="group" aria-label="Nach Sicherheitsstufe filtern">
+          {
+            LEVEL_ORDER.map((level) => (
+              <button type="button" class="chip text-label" aria-pressed="true" data-level-chip={level}>
+                <Icon name="Check" class="chip__check" />
+                {LEVELS[level].label}
+              </button>
+            ))
+          }
+        </div>
+        <div class="filter__chips" role="group" aria-label="Weitere Filter">
+          <button type="button" class="chip text-label" aria-pressed="false" data-feature-chip="komplett-glutenfrei">
+            <Icon name="Check" class="chip__check" />
+            Nur: {FEATURES['komplett-glutenfrei']}
+          </button>
+        </div>
+      </div>
+
+      <RestaurantMap restaurants={restaurants} label="Karte der Restaurants in München" />
+
+      <div class="stack">
+        <p class="text-label" aria-live="polite" data-count>{restaurants.length} Restaurants</p>
+        <div class="note" data-empty hidden>
+          <Icon name="Info" />
+          <div class="stack-sm">
+            <p>Keine Restaurants für diese Auswahl. Filter zurücksetzen?</p>
+            <div>
+              <button type="button" class="btn btn--secondary text-label" data-reset>Filter zurücksetzen</button>
+            </div>
+          </div>
+        </div>
+        <ul role="list" class="grid">
+          {
+            restaurants.map((r) => (
+              <li data-restaurant={r.id} data-level={r.level} data-features={r.features.join(' ')}>
+                <RestaurantCard restaurant={r} headingLevel="h2" />
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { initFilter } from '../../scripts/filter';
+  initFilter();
+</script>
+
+<style>
+  .filter__title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+  .filter__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+</style>

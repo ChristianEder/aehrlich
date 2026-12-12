@@ -1,0 +1,46 @@
+{
+  "name": "Wirtshaus am Bavariapark",
+  "level": "caution",
+  "levelReason": "Viele bayerische Gerichte gibt es auch glutenfrei. Die Angaben stammen nur von Gästen, eine Angabe des Betriebs haben wir nicht gefunden.",
+  "category": "Wirtshaus & Biergarten",
+  "district": "Schwanthalerhöhe",
+  "address": {
+    "street": "Theresienhöhe 15",
+    "postalCode": "80339",
+    "city": "München"
+  },
+  "geo": { "lat": 48.132057, "lng": 11.543965 },
+  "summary": "Bayerisches Wirtshaus mit Biergarten, in dem es Brezn, Schnitzel und Bier auch glutenfrei gibt.",
+  "features": ["glutenfreies-bier"],
+  "facts": [
+    {
+      "text": "Gäste berichten von glutenfreien Brezn, Schnitzel, Schweinsbraten und glutenfreiem Bier.",
+      "sources": ["fmgf"]
+    },
+    {
+      "text": "Gäste beschreiben das Personal als gut informiert über Zöliakie.",
+      "sources": ["fmgf", "gluto"]
+    },
+    {
+      "text": "Ob es eine eigene Fritteuse für glutenfreie Schnitzel gibt, wissen wir noch nicht. Frag bei der Bestellung danach.",
+      "sources": []
+    }
+  ],
+  "verification": { "date": "2026-12-12", "method": "online" },
+  "sources": [
+    {
+      "id": "fmgf",
+      "title": "Find Me Gluten Free: Wirtshaus am Bavariapark",
+      "url": "https://www.findmeglutenfree.com/biz/wirtshaus-am-bavariapark/6504877306544128",
+      "kind": "community",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "gluto",
+      "title": "Gluto: Wirtshaus am Bavariapark",
+      "url": "https://www.glutoapp.com/en/place/16032/wirtshaus-am-bavariapark",
+      "kind": "community",
+      "accessed": "2026-12-12"
+    }
+  ]
+}

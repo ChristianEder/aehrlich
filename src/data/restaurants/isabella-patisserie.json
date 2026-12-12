@@ -1,0 +1,58 @@
+{
+  "name": "Isabella Glutenfreie Pâtisserie",
+  "level": "safe",
+  "levelReason": "Laut eigener Website sind alle Produkte glutenfrei und kommen aus einer glutenfreien Backstube.",
+  "category": "Café & Pâtisserie",
+  "district": "Altstadt",
+  "address": {
+    "street": "Hackenstraße 4",
+    "postalCode": "80331",
+    "city": "München"
+  },
+  "geo": { "lat": 48.136197, "lng": 11.570284 },
+  "website": "https://www.isabella-patisserie.de/",
+  "summary": "Törtchen, Macarons, Brot und Frühstück nahe dem Viktualienmarkt, alles ohne Gluten.",
+  "features": ["komplett-glutenfrei"],
+  "facts": [
+    {
+      "text": "Laut Website sind alle Produkte zertifiziert glutenfrei. Wer zertifiziert, steht dort nicht.",
+      "sources": ["website"]
+    },
+    {
+      "text": "Laut Website sind auch alle Rohstoffe zertifiziert glutenfrei und werden in einer glutenfreien Backstube verarbeitet.",
+      "sources": ["website"]
+    },
+    {
+      "text": "Ein Münchner Stadtmagazin berichtet: In der Hackenstraße ist alles glutenfrei, auch das Frühstück. Das Café gibt es seit Juli 2022.",
+      "sources": ["inmuenchen"]
+    },
+    {
+      "text": "Isabella hat Cafés in mehreren Städten. Dieser Eintrag gilt nur für die Filiale in München.",
+      "sources": ["website"]
+    }
+  ],
+  "verification": { "date": "2026-12-12", "method": "online" },
+  "sources": [
+    {
+      "id": "website",
+      "title": "Website von Isabella Glutenfreie Pâtisserie",
+      "url": "https://www.isabella-patisserie.de/",
+      "kind": "betrieb",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "inmuenchen",
+      "title": "IN München: Isabella Glutenfreie Pâtisserie",
+      "url": "https://in-muenchen.de/gastro/backereien-konditoreien/isabella-glutenfrei",
+      "kind": "presse",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "fmgf",
+      "title": "Find Me Gluten Free: Glutenfreie Kuchen am Marienplatz",
+      "url": "https://www.findmeglutenfree.com/de/munich/marienplatz/cakes",
+      "kind": "community",
+      "accessed": "2026-12-12"
+    }
+  ]
+}

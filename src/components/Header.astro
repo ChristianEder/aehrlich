@@ -1,0 +1,80 @@
+---
+import { url } from '../lib/format';
+
+const links = [
+  { href: '/restaurants/', label: 'Restaurants' },
+  { href: '/einkaufen/', label: 'Einkaufen' },
+  { href: '/so-pruefen-wir/', label: 'So prüfen wir' },
+];
+
+const current = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="wordmark text-h2" href={url('/')}>Ährlich</a>
+    <nav aria-label="Hauptnavigation">
+      <ul role="list" class="site-nav">
+        {
+          links.map((link) => {
+            const href = url(link.href);
+            const active = current.startsWith(href);
+            return (
+              <li>
+                <a class="site-nav__link text-label" href={href} aria-current={active ? 'page' : undefined}>
+                  {link.label}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: var(--space-lg);
+    padding-block: var(--space-sm);
+  }
+  .wordmark {
+    color: var(--ink);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+  }
+  .wordmark:hover {
+    color: var(--ink);
+  }
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-md);
+  }
+  .site-nav__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .site-nav__link:hover {
+    color: var(--brand-strong);
+    text-decoration: underline;
+  }
+  .site-nav__link[aria-current='page'] {
+    color: var(--brand);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+</style>

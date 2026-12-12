@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import data from '../data/einkaufen.json';
+---
+
+<Base
+  title="Glutenfrei einkaufen"
+  description="Glutenfreie Alternativen zu Nudeln, Mehl, Sojasauce und mehr, und worauf du beim Etikett achten musst."
+>
+  <section class="section">
+    <div class="container stack-lg">
+      <div class="stack-sm reading">
+        <h1 class="text-h1">Glutenfrei einkaufen</h1>
+        <p>
+          Für die meisten Lebensmittel mit Gluten gibt es eine Alternative. Hier siehst du, wozu du greifen kannst und
+          worauf du achten musst.
+        </p>
+      </div>
+
+      <section class="stack" aria-labelledby="etikett">
+        <h2 id="etikett" class="text-h2">So liest du das Etikett</h2>
+        <ul role="list" class="grid">
+          {
+            data.etikett.map((item) => (
+              <li class="card stack-sm">
+                <h3 class="text-h3">{item.titel}</h3>
+                <p class="text-small">{item.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </div>
+  </section>
+
+  <section class="section band" aria-labelledby="alternativen">
+    <div class="container stack-lg">
+      <h2 id="alternativen" class="text-h2">Statt … greif zu …</h2>
+      <ul role="list" class="grid">
+        {
+          data.alternativen.map((item) => (
+            <li class="card stack-sm alt">
+              <h3 class="text-h3">Statt {item.statt}</h3>
+              <p class="text-small muted">{item.warum}</p>
+              <p class="alt__pick">
+                <Icon name="ArrowRight" />
+                <span>
+                  <span class="visually-hidden">Greif zu: </span>
+                  {item.greifzu}
+                </span>
+              </p>
+              <p class="text-small alt__check">
+                <Icon name="Info" />
+                <span>{item.achte}</span>
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="text-small muted reading">
+        Diese Liste ersetzt keine Ernährungsberatung. Wenn du neu mit Zöliakie lebst, frag deine Ärztin, deinen Arzt
+        oder eine Ernährungsfachkraft nach einer Schulung.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .alt__pick,
+  .alt__check {
+    display: flex;
+    gap: var(--space-xs);
+  }
+  .alt__pick :global(svg) {
+    flex: none;
+    color: var(--brand);
+    margin-top: var(--space-xs);
+  }
+  .alt__check :global(svg) {
+    flex: none;
+    color: var(--ink-muted);
+  }
+</style>

@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/format';
+---
+
+<Base title="Seite nicht gefunden">
+  <section class="section">
+    <div class="container stack reading">
+      <h1 class="text-h1">Seite nicht gefunden</h1>
+      <p>Diese Seite gibt es nicht, oder sie ist umgezogen. Such dir ein Restaurant auf der Karte aus.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary text-label" href={url('/restaurants/')}>Restaurant finden</a>
+      </div>
+    </div>
+  </section>
+</Base>

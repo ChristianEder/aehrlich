@@ -1,0 +1,62 @@
+{
+  "name": "Pizzesco Haidhausen",
+  "level": "caution",
+  "levelReason": "Glutenfreier Teig für alle Pizzen. Gäste berichten von einem eigenen Ofen, der Betrieb selbst nennt keine Schutzmaßnahmen.",
+  "category": "Pizzeria",
+  "district": "Haidhausen",
+  "address": {
+    "street": "Rosenheimer Straße 12",
+    "postalCode": "81669",
+    "city": "München"
+  },
+  "geo": { "lat": 48.13138, "lng": 11.589658 },
+  "website": "https://www.pizzesco.com/",
+  "summary": "Pizzeria mit glutenfreiem Teig für jede Pizza, auch zum Mitnehmen.",
+  "features": ["glutenfreies-bier"],
+  "facts": [
+    {
+      "text": "Laut Website gibt es jede Pizza auch mit glutenfreiem Teig, dazu einige glutenfreie Desserts.",
+      "sources": ["website"]
+    },
+    {
+      "text": "Zu Ofen, Arbeitsflächen oder Schulung des Personals steht nichts auf der Website.",
+      "sources": ["website"]
+    },
+    {
+      "text": "Gäste berichten, dass das Personal Zöliakie kennt und darauf achtet, dass kein Gluten an die Pizza kommt.",
+      "sources": ["fmgf"]
+    },
+    {
+      "text": "Eine Plattform für glutenfreie Orte nennt einen eigenen Ofen für glutenfreie Pizza.",
+      "sources": ["atly"]
+    },
+    {
+      "text": "Gäste berichten von glutenfreiem Bier.",
+      "sources": ["fmgf"]
+    }
+  ],
+  "verification": { "date": "2026-12-12", "method": "online" },
+  "sources": [
+    {
+      "id": "website",
+      "title": "Website von Pizzesco",
+      "url": "https://www.pizzesco.com/",
+      "kind": "betrieb",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "fmgf",
+      "title": "Find Me Gluten Free: Pizzesco",
+      "url": "https://www.findmeglutenfree.com/biz/pizzesco/5290164203552768",
+      "kind": "community",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "atly",
+      "title": "Atly: Pizzesco",
+      "url": "https://www.atly.com/gluten-free/location/Pizzesco3",
+      "kind": "community",
+      "accessed": "2026-12-12"
+    }
+  ]
+}

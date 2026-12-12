@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import SafetyBadge from '../components/SafetyBadge.astro';
+import Icon from '../components/Icon.astro';
+import { LEVELS, LEVEL_ORDER, SOURCE_KINDS, VERIFICATION_METHODS } from '../lib/levels';
+---
+
+<Base
+  title="So prüfen wir"
+  description="Wie Ährlich Restaurants für Menschen mit Zöliakie prüft und einstuft."
+>
+  <section class="section">
+    <div class="container stack-lg">
+      <div class="stack reading">
+        <h1 class="text-h1">So prüfen wir</h1>
+        <p>
+          Jedes Restaurant auf Ährlich wählen wir selbst aus und prüfen es. Bewertungen mit Sternen gibt es bei uns
+          nicht. Stattdessen sagen wir dir, was wir wissen, woher wir es wissen und wann wir es geprüft haben.
+        </p>
+      </div>
+
+      <section class="stack" aria-labelledby="stufen">
+        <h2 id="stufen" class="text-h2">Die drei Stufen</h2>
+        <ul role="list" class="grid">
+          {
+            LEVEL_ORDER.map((level) => (
+              <li class="card stack">
+                <SafetyBadge level={level} size="lg" />
+                <p>{LEVELS[level].summary}</p>
+                <ul class="text-small criteria">
+                  {LEVELS[level].criteria.map((c) => (
+                    <li>{c}</li>
+                  ))}
+                </ul>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="container stack-lg reading">
+      <section class="stack" aria-labelledby="quellen">
+        <h2 id="quellen" class="text-h2">Woher die Angaben kommen</h2>
+        <p>Zu jeder Angabe nennen wir die Quelle. Wir unterscheiden drei Arten:</p>
+        <dl class="stack">
+          <div>
+            <dt class="text-label">{SOURCE_KINDS.betrieb}</dt>
+            <dd>Was das Restaurant selbst sagt, etwa auf seiner Website oder auf Nachfrage. Das zählt am meisten.</dd>
+          </div>
+          <div>
+            <dt class="text-label">{SOURCE_KINDS.presse}</dt>
+            <dd>Berichte von Stadtmagazinen und Zeitungen.</dd>
+          </div>
+          <div>
+            <dt class="text-label">{SOURCE_KINDS.community}</dt>
+            <dd>
+              Berichte von Gästen auf Plattformen für glutenfreies Essen. Sie helfen, ersetzen aber keine Angabe des
+              Betriebs. Darum stufen wir ein Restaurant nie nur wegen Gästeberichten als „{LEVELS.safe.label}“ ein.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="stack" aria-labelledby="pruefung">
+        <h2 id="pruefung" class="text-h2">Was „geprüft“ heißt</h2>
+        <p>Neben jeder Stufe steht, wie und wann wir geprüft haben:</p>
+        <ul class="stack-sm">
+          <li><strong>{VERIFICATION_METHODS.online}:</strong> Wir haben Website, Speisekarte und Berichte ausgewertet.</li>
+          <li><strong>{VERIFICATION_METHODS.anfrage}:</strong> Das Restaurant hat unsere Fragen beantwortet.</li>
+          <li><strong>{VERIFICATION_METHODS.besuch}:</strong> Wir waren selbst dort und haben nachgefragt.</li>
+        </ul>
+        <p>
+          Zum Start sind alle Einträge online geprüft. Anfragen und Besuche folgen. Das Prüfdatum zeigt dir, wie
+          aktuell ein Eintrag ist.
+        </p>
+      </section>
+
+      <section class="stack" aria-labelledby="begriffe">
+        <h2 id="begriffe" class="text-h2">Ein Begriff, den du oft liest</h2>
+        <p>
+          <strong>Kontamination</strong> heißt: Gluten gelangt aus Versehen in ein glutenfreies Gericht. Zum Beispiel,
+          wenn Pommes in derselben Fritteuse landen wie panierte Schnitzel, oder wenn dasselbe Brett für normales Brot
+          benutzt wird. Schon kleine Mengen können bei Zöliakie schaden.
+        </p>
+      </section>
+
+      <div class="note">
+        <Icon name="Info" />
+        <div class="stack-sm">
+          <p class="text-label">Haftungshinweis</p>
+          <p>
+            Wir prüfen sorgfältig, können Fehler aber nicht ausschließen. Restaurants ändern Rezepte, Lieferanten und
+            Personal. Eine Stufe ist keine Garantie. Sag bei jeder Bestellung, dass du Zöliakie hast. Ährlich ersetzt
+            keine ärztliche Beratung.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .criteria {
+    padding-left: var(--space-md);
+  }
+  .criteria li + li {
+    margin-top: var(--space-xs);
+  }
+  dd {
+    margin: 0;
+  }
+  ul.stack-sm {
+    padding-left: var(--space-md);
+  }
+</style>

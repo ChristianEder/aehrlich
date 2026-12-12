@@ -1,0 +1,44 @@
+---
+/**
+ * Sicherheits-Badge: immer Farbe + Icon + Wort, nie Farbe allein.
+ * safe/risk: Fläche mit on-fill-Text. caution: Fläche mit ink-Text.
+ */
+import Icon from './Icon.astro';
+import { LEVELS, type Level } from '../lib/levels';
+
+interface Props {
+  level: Level;
+  size?: 'md' | 'lg';
+}
+
+const { level, size = 'md' } = Astro.props;
+const { label, icon } = LEVELS[level];
+---
+
+<span class:list={['badge', `badge--${level}`, 'text-label']}>
+  <Icon name={icon} size={size === 'lg' ? 24 : 20} />
+  <span>{label}</span>
+</span>
+
+<style>
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+  }
+  .badge--safe {
+    background: var(--safe);
+    color: var(--on-fill);
+  }
+  .badge--caution {
+    background: var(--caution);
+    color: var(--ink);
+  }
+  .badge--risk {
+    background: var(--risk);
+    color: var(--on-fill);
+  }
+</style>

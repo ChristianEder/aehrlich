@@ -1,0 +1,51 @@
+{
+  "name": "Ristorante Limoncello",
+  "level": "caution",
+  "levelReason": "Eigener Ofen für glutenfreie Pizza laut Website. Zu Töpfen, Fritteuse und Schulung gibt es keine Angaben.",
+  "category": "Restaurant (italienisch)",
+  "district": "Obermenzing",
+  "address": {
+    "street": "Verdistraße 92",
+    "postalCode": "81247",
+    "city": "München"
+  },
+  "geo": { "lat": 48.165005, "lng": 11.468362 },
+  "website": "https://www.limoncello-ristorante.de/",
+  "summary": "Italienisches Restaurant mit glutenfreier Pizza und Pasta auf Wunsch.",
+  "features": ["eigener-ofen"],
+  "facts": [
+    {
+      "text": "Laut Website gibt es auf der Karte Gerichte, die glutenfrei und für Zöliakie geeignet zubereitet werden.",
+      "sources": ["website"]
+    },
+    {
+      "text": "Den glutenfreien Pizzateig macht das Restaurant selbst und bäckt ihn in einem eigenen Pizzaofen, damit kein Gluten an die Pizza kommt.",
+      "sources": ["website"]
+    },
+    {
+      "text": "Glutenfreie Pasta gibt es auf Wunsch.",
+      "sources": ["website"]
+    },
+    {
+      "text": "Zu Töpfen, Nudelwasser, Fritteuse und Schulung des Personals steht nichts auf der Website.",
+      "sources": ["website"]
+    }
+  ],
+  "verification": { "date": "2026-12-12", "method": "online" },
+  "sources": [
+    {
+      "id": "website",
+      "title": "Website von Ristorante Limoncello",
+      "url": "https://www.limoncello-ristorante.de/",
+      "kind": "betrieb",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "1000things",
+      "title": "1000things: Die besten glutenfreien Food Spots in München",
+      "url": "https://www.1000thingsmagazine.com/de/a/2148208/glutenfrei-muenchen/",
+      "kind": "presse",
+      "accessed": "2026-12-12"
+    }
+  ]
+}

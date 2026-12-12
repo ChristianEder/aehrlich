@@ -1,0 +1,60 @@
+---
+import '@fontsource/atkinson-hyperlegible-next/latin-400.css';
+import '@fontsource/atkinson-hyperlegible-next/latin-700.css';
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Ährlich hilft dir, mit Zöliakie sicher zu essen: geprüfte Restaurants in München und Hilfe beim Einkaufen.',
+} = Astro.props;
+const fullTitle = title === 'Ährlich' ? 'Ährlich – Sicher essen mit Zöliakie' : `${title} – Ährlich`;
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+  </head>
+  <body class="text-body">
+    <a class="skip-link text-label" href="#inhalt">Zum Inhalt springen</a>
+    <Header />
+    <main id="inhalt">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: var(--space-md);
+    top: var(--space-sm);
+    z-index: 1000;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    padding-inline: var(--space-md);
+    background: var(--brand);
+    color: var(--on-fill);
+    border-radius: var(--radius-md);
+    transform: translateY(-200%);
+  }
+  .skip-link:focus {
+    transform: none;
+    color: var(--on-fill);
+  }
+</style>

@@ -1,0 +1,62 @@
+{
+  "name": "Taverna Naxos",
+  "level": "caution",
+  "levelReason": "Laut eigener Angabe getrennte Flächen, Utensilien und Lagerung. Einige Gerichte enthalten Gluten, und zur Fritteuse gibt es keine Angabe.",
+  "category": "Restaurant (griechisch)",
+  "district": "Obermenzing",
+  "address": {
+    "street": "Verdistraße 33",
+    "postalCode": "81247",
+    "city": "München"
+  },
+  "geo": { "lat": 48.163891, "lng": 11.479118 },
+  "website": "https://naxos-muenchen.de/",
+  "summary": "Griechische Küche, bei der die meisten Gerichte glutenfrei sind und auf der Karte markiert werden.",
+  "features": ["getrennte-zubereitung", "kennzeichnung"],
+  "facts": [
+    {
+      "text": "Laut Website sind die meisten Gerichte glutenfrei und auf der Karte markiert. Einige wenige sind als glutenhaltig gekennzeichnet.",
+      "sources": ["website"]
+    },
+    {
+      "text": "Laut Website nutzt die Küche für glutenfreie Gerichte getrennte Arbeitsflächen und Utensilien und lagert die Zutaten getrennt.",
+      "sources": ["website", "inmuenchen"]
+    },
+    {
+      "text": "Pita gibt es mit und ohne Gluten.",
+      "sources": ["inmuenchen"]
+    },
+    {
+      "text": "Zur Fritteuse steht nichts auf der Website. Frag bei frittierten Gerichten nach, ob sie eine eigene Fritteuse haben.",
+      "sources": ["website"]
+    },
+    {
+      "text": "Die Website bittet Gäste, Zöliakie bei der Bestellung zu nennen.",
+      "sources": ["website"]
+    }
+  ],
+  "verification": { "date": "2026-12-12", "method": "online" },
+  "sources": [
+    {
+      "id": "website",
+      "title": "Website der Taverna Naxos",
+      "url": "https://naxos-muenchen.de/",
+      "kind": "betrieb",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "inmuenchen",
+      "title": "IN München: Taverna Naxos, der glutenfreie Grieche in Obermenzing",
+      "url": "https://www.in-muenchen.de/gastro/griechisch/taverna-naxos",
+      "kind": "presse",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "fmgf",
+      "title": "Find Me Gluten Free: Taverna Naxos",
+      "url": "https://www.findmeglutenfree.com/biz/taverna-naxos/6244584663023616",
+      "kind": "community",
+      "accessed": "2026-12-12"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+/*
+ * TODO vor dem Livegang: Verantwortlichen eintragen und Text rechtlich prüfen lassen.
+ * Stand der Technik: keine Cookies, kein Tracking, Schriften selbst gehostet,
+ * Kartenkacheln von der OpenStreetMap Foundation, Hosting bei GitHub Pages.
+ */
+---
+
+<Base title="Datenschutz">
+  <section class="section">
+    <div class="container stack-lg reading">
+      <h1 class="text-h1">Datenschutz</h1>
+
+      <div class="note">
+        <Icon name="Info" />
+        <p>Entwurf: Diese Seite muss vor dem Livegang ausgefüllt und geprüft werden.</p>
+      </div>
+
+      <section class="stack-sm">
+        <h2 class="text-h2">Kurz gesagt</h2>
+        <p>
+          Ährlich setzt keine Cookies, nutzt kein Tracking und hat keine Nutzerkonten. Die Schriften liegen auf
+          unserem eigenen Server.
+        </p>
+      </section>
+
+      <section class="stack-sm">
+        <h2 class="text-h2">Verantwortlich</h2>
+        <p>[Vorname Nachname], [Anschrift], [E-Mail-Adresse]</p>
+      </section>
+
+      <section class="stack-sm">
+        <h2 class="text-h2">Hosting</h2>
+        <p>
+          Die Website liegt bei GitHub Pages (GitHub Inc., USA). Beim Aufruf verarbeitet GitHub technisch nötige Daten
+          wie deine IP-Adresse, um die Seite auszuliefern und vor Missbrauch zu schützen.
+        </p>
+      </section>
+
+      <section class="stack-sm">
+        <h2 class="text-h2">Karte</h2>
+        <p>
+          Die Karten laden Kacheln von den Servern der OpenStreetMap Foundation (Vereinigtes Königreich). Dabei wird
+          deine IP-Adresse an diese Server übertragen. Es gilt die Datenschutzerklärung der OpenStreetMap Foundation.
+          Die Karte wird nur auf Seiten mit Restaurants geladen.
+        </p>
+      </section>
+
+      <section class="stack-sm">
+        <h2 class="text-h2">Links zu anderen Seiten</h2>
+        <p>
+          Wir verlinken Quellen wie Restaurant-Websites und Bewertungsplattformen. Für diese Seiten gelten deren
+          eigene Datenschutzerklärungen.
+        </p>
+      </section>
+    </div>
+  </section>
+</Base>

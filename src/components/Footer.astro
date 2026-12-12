@@ -1,0 +1,42 @@
+---
+import { url } from '../lib/format';
+---
+
+<footer class="site-footer band">
+  <div class="container site-footer__inner text-small">
+    <div class="stack-sm reading">
+      <p><strong>Ährlich</strong> · Sicher essen mit Zöliakie – ährlich geprüft.</p>
+      <p class="muted">
+        Wir prüfen sorgfältig, aber Küchen und Rezepte ändern sich. Sag bei jeder Bestellung, dass du Zöliakie
+        hast. Ährlich ersetzt keine ärztliche Beratung.
+      </p>
+    </div>
+    <nav aria-label="Rechtliches">
+      <ul role="list" class="site-footer__links">
+        <li><a href={url('/so-pruefen-wir/')}>So prüfen wir</a></li>
+        <li><a href={url('/impressum/')}>Impressum</a></li>
+        <li><a href={url('/datenschutz/')}>Datenschutz</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-lg);
+    padding-block: var(--space-lg);
+  }
+  .site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-md);
+  }
+  .site-footer__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+  }
+</style>

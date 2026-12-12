@@ -1,0 +1,98 @@
+{
+  "alternativen": [
+    {
+      "statt": "Nudeln",
+      "warum": "Normale Nudeln sind aus Weizen.",
+      "greifzu": "Nudeln aus Mais, Reis, Linsen oder Kichererbsen.",
+      "achte": "Kauf nur Nudeln mit „glutenfrei“ auf der Packung. Auch Linsennudeln können in der Fabrik mit Weizen in Kontakt kommen."
+    },
+    {
+      "statt": "Brot und Brötchen",
+      "warum": "Brot enthält fast immer Weizen, Roggen oder Dinkel.",
+      "greifzu": "Glutenfreies Brot aus dem Regal oder der Tiefkühltruhe, oder aus einer glutenfreien Bäckerei.",
+      "achte": "„Ohne Weizen“ heißt nicht glutenfrei. Brot aus einer normalen Backstube ist für dich nicht geeignet."
+    },
+    {
+      "statt": "Mehl",
+      "warum": "Weizen-, Roggen- und Dinkelmehl enthalten Gluten.",
+      "greifzu": "Glutenfreie Mehlmischungen zum Backen, oder einzelne Mehle wie Reis-, Mais- oder Buchweizenmehl.",
+      "achte": "Auch Reis- oder Buchweizenmehl nur mit „glutenfrei“ kaufen. Viele Mühlen mahlen auch Weizen."
+    },
+    {
+      "statt": "Dinkel, Grünkern, Emmer, Einkorn, Kamut",
+      "warum": "Das sind alles Weizenarten. Sie enthalten Gluten, auch wenn sie als „Urgetreide“ verkauft werden.",
+      "greifzu": "Hirse, Reis, Quinoa, Buchweizen oder Amaranth.",
+      "achte": "Körner nur mit „glutenfrei“ kaufen, weil fremdes Getreide hineingeraten kann."
+    },
+    {
+      "statt": "Haferflocken",
+      "warum": "Normaler Hafer ist fast immer mit Weizen, Roggen oder Gerste verunreinigt.",
+      "greifzu": "Haferflocken mit „glutenfrei“ auf der Packung, oder Hirse- und Buchweizenflocken.",
+      "achte": "Manche Menschen mit Zöliakie vertragen auch reinen Hafer nicht. Sprich vorher mit deiner Ärztin, deinem Arzt oder deiner Ernährungsberatung."
+    },
+    {
+      "statt": "Couscous und Bulgur",
+      "warum": "Beides wird aus Weizen gemacht.",
+      "greifzu": "Hirse, Quinoa, Reis oder Couscous aus Mais mit „glutenfrei“.",
+      "achte": "Couscous aus Mais gibt es auch mit Weizen gemischt. Lies die Zutatenliste."
+    },
+    {
+      "statt": "Grieß",
+      "warum": "Normaler Grieß ist aus Weizen.",
+      "greifzu": "Maisgrieß (Polenta) oder Reisgrieß mit „glutenfrei“.",
+      "achte": "Polenta ohne Kennzeichnung kann verunreinigt sein."
+    },
+    {
+      "statt": "Paniermehl",
+      "warum": "Paniermehl ist geriebenes Weizenbrot.",
+      "greifzu": "Glutenfreies Paniermehl, Maisgrieß oder gemahlene Cornflakes mit „glutenfrei“.",
+      "achte": "Viele normale Cornflakes enthalten Gerstenmalz und sind darum nicht glutenfrei."
+    },
+    {
+      "statt": "Sojasauce",
+      "warum": "Klassische Sojasauce wird mit Weizen gebraut.",
+      "greifzu": "Tamari oder Sojasauce mit „glutenfrei“ auf der Flasche.",
+      "achte": "Nicht jede Tamari ist glutenfrei. Prüf das Etikett."
+    },
+    {
+      "statt": "Bier",
+      "warum": "Bier wird aus Gerstenmalz gebraut.",
+      "greifzu": "Bier mit „glutenfrei“ auf dem Etikett.",
+      "achte": "Alkoholfreies Bier ist nicht automatisch glutenfrei."
+    },
+    {
+      "statt": "Fertigsoßen, Brühe und Gewürzmischungen",
+      "warum": "Hier steckt oft Weizenmehl oder Weizenstärke als Bindemittel drin.",
+      "greifzu": "Produkte mit „glutenfrei“, oder du bindest Soßen selbst mit Maisstärke.",
+      "achte": "Glutenhaltiges Getreide muss in der Zutatenliste hervorgehoben sein, zum Beispiel fett gedruckt."
+    },
+    {
+      "statt": "Kekse, Waffeln und Kuchen",
+      "warum": "Sie werden fast immer mit Weizenmehl gebacken.",
+      "greifzu": "Glutenfreie Kekse und Kuchen, oder selbst backen mit glutenfreiem Mehl.",
+      "achte": "Achte auf „glutenfrei“ oder die durchgestrichene Ähre."
+    }
+  ],
+  "etikett": [
+    {
+      "titel": "„glutenfrei“",
+      "text": "Das Wort ist in der EU geregelt: höchstens 20 mg Gluten pro Kilogramm. Fachleute sagen dazu 20 ppm (parts per million, also Teile pro Million). Diese Menge gilt für die meisten Menschen mit Zöliakie als verträglich."
+    },
+    {
+      "titel": "Durchgestrichene Ähre",
+      "text": "Ein Lizenzzeichen der Zöliakie-Gesellschaften, in Deutschland vergeben von der Deutschen Zöliakie-Gesellschaft (DZG). Produkte mit diesem Zeichen werden regelmäßig kontrolliert."
+    },
+    {
+      "titel": "Zutatenliste",
+      "text": "Weizen, Roggen, Gerste, Hafer, Dinkel und andere glutenhaltige Getreide müssen hervorgehoben sein, zum Beispiel fett gedruckt. Das gilt auch, wenn das Getreide in Stärke oder Aroma steckt."
+    },
+    {
+      "titel": "„Kann Spuren enthalten“",
+      "text": "Dieser Hinweis ist freiwillig. Fehlt er, heißt das nicht, dass ein Produkt glutenfrei ist."
+    },
+    {
+      "titel": "Weizenstärke in glutenfreien Produkten",
+      "text": "Steht „glutenfrei“ auf der Packung, darf Weizenstärke drin sein. Sie ist dann so aufbereitet, dass der Grenzwert eingehalten wird."
+    }
+  ]
+}

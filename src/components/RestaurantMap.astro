@@ -1,0 +1,179 @@
+---
+/**
+ * Karte mit OpenStreetMap-Kacheln (Leaflet).
+ * Die Marker sind Badges mit Farbe + Icon (Wort im Popup und im Titel),
+ * mindestens tap-min groß. Ohne JavaScript bleibt die Liste nutzbar.
+ */
+import Icon from './Icon.astro';
+import SafetyBadge from './SafetyBadge.astro';
+import { LEVELS, LEVEL_ORDER } from '../lib/levels';
+import type { Restaurant } from '../lib/restaurants';
+import { url } from '../lib/format';
+
+interface Props {
+  restaurants: Restaurant[];
+  label: string;
+  size?: 'large' | 'small';
+}
+
+const { restaurants, label, size = 'large' } = Astro.props;
+
+const points = restaurants.map((r) => ({
+  id: r.id,
+  name: r.name,
+  level: r.level,
+  levelLabel: LEVELS[r.level].label,
+  reason: r.levelReason,
+  lat: r.geo.lat,
+  lng: r.geo.lng,
+  href: url(`/restaurants/${r.id}/`),
+}));
+---
+
+<div class:list={['map', `map--${size}`]} data-map>
+  <div class="map__canvas" role="region" aria-label={label}></div>
+  <script type="application/json" set:html={JSON.stringify(points)} />
+  {
+    LEVEL_ORDER.map((level) => (
+      <>
+        <template data-pin={level}>
+          <span class:list={['pin', `pin--${level}`]}>
+            <Icon name={LEVELS[level].icon} size={24} />
+          </span>
+        </template>
+        <template data-badge={level}>
+          <SafetyBadge level={level} />
+        </template>
+      </>
+    ))
+  }
+</div>
+
+<script>
+  import { initMaps } from '../scripts/map';
+  initMaps();
+</script>
+
+<style is:global>
+  .map__canvas {
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--surface-muted);
+    font-family: var(--font-sans);
+  }
+  @media (min-width: 720px) {
+    .map--large .map__canvas {
+      aspect-ratio: 16 / 9;
+    }
+    .map--small .map__canvas {
+      aspect-ratio: 16 / 9;
+    }
+  }
+  @media (min-width: 1040px) {
+    .map--large .map__canvas {
+      aspect-ratio: 2 / 1;
+    }
+  }
+
+  /* Marker: Fläche in Stufenfarbe, Icon in der Textfarbe des Badges */
+  .pin-wrap {
+    background: none;
+    border: 0;
+  }
+  .pin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--tap-min);
+    height: var(--tap-min);
+    border-radius: var(--radius-pill);
+    border: 2px solid var(--surface-raised);
+    box-shadow: var(--shadow-card);
+  }
+  .pin--safe {
+    background: var(--safe);
+    color: var(--on-fill);
+  }
+  .pin--caution {
+    background: var(--caution);
+    color: var(--ink);
+  }
+  .pin--risk {
+    background: var(--risk);
+    color: var(--on-fill);
+  }
+
+  /* Leaflet an das Design System anpassen */
+  .leaflet-container {
+    font-family: var(--font-sans);
+    background: var(--surface-muted);
+  }
+  .leaflet-container a {
+    color: var(--brand);
+  }
+  .leaflet-popup-content-wrapper,
+  .leaflet-popup-tip {
+    background: var(--surface-raised);
+    color: var(--ink);
+    box-shadow: var(--shadow-card);
+  }
+  .leaflet-popup-content-wrapper {
+    border-radius: var(--radius-md);
+  }
+  .leaflet-popup-content {
+    margin: var(--space-md);
+  }
+  .leaflet-container a.leaflet-popup-close-button {
+    width: var(--tap-min);
+    height: var(--tap-min);
+    color: var(--ink-muted);
+    font: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .popup {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    padding-right: var(--space-lg);
+  }
+  .popup .popup__title {
+    color: var(--ink);
+  }
+  .popup p {
+    margin: 0;
+  }
+  .leaflet-bar {
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    box-shadow: none;
+    overflow: hidden;
+  }
+  .leaflet-bar a,
+  .leaflet-touch .leaflet-bar a {
+    width: var(--tap-min);
+    height: var(--tap-min);
+    line-height: var(--tap-min);
+    background: var(--surface-raised);
+    color: var(--ink);
+    border-bottom-color: var(--line);
+  }
+  .leaflet-bar a:hover {
+    background: var(--brand-soft);
+    color: var(--ink);
+  }
+  .leaflet-control-attribution {
+    background: var(--surface-raised);
+    color: var(--ink-muted);
+  }
+  .leaflet-marker-icon:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+    border-radius: var(--radius-pill);
+  }
+</style>

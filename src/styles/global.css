@@ -301,6 +301,47 @@ a:hover {
   color: var(--brand);
 }
 
+/* ---------- Dekor (nur Markenfarben, nie Farben der Sicherheitsstufen) ---------- */
+
+.art-fill--muted {
+  fill: var(--surface-muted);
+}
+.art-fill--tint {
+  fill: var(--brand-soft);
+}
+.art-fill--brand {
+  fill: var(--brand);
+}
+.art-fill--gold {
+  fill: var(--accent);
+}
+.art-fill--deep {
+  fill: var(--ink);
+}
+.art-blk {
+  rx: var(--radius-md);
+}
+.art-kernel {
+  fill: var(--accent);
+}
+
+/* Kleine Überzeile mit einem Korn in Weizengold davor */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--brand);
+}
+.eyebrow::before {
+  content: "";
+  flex: none;
+  width: var(--space-sm);
+  height: var(--space-md);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  transform: rotate(28deg);
+}
+
 /* ---------- Bewegung ---------- */
 
 @media (prefers-reduced-motion: reduce) {

@@ -49,6 +49,22 @@ Koordinaten (`geo`) werden beim Anlegen eingetragen, nicht zur Laufzeit gesucht.
 
 Die Einkaufshilfe steht in `src/data/einkaufen.json`.
 
+### Fotos
+
+Ohne Foto zeigt jede Karte eine geometrische Bildfläche im Stil des Design-System-Covers. Ein Foto ersetzt sie, wenn es im Eintrag steht:
+
+```json
+"image": {
+  "file": "palmtreeclub.webp",
+  "alt": "Bowl mit Reis, Gemüse und Kräutern auf einem Holztisch",
+  "credit": "Palmtreeclub",
+  "license": "Freigabe per E-Mail vom 15.12.2026",
+  "sourceUrl": "https://…"
+}
+```
+
+Die Datei liegt in `public/fotos/`. Nur Fotos mit geklärten Rechten: eigene Fotos (ohne erkennbare Personen), Fotos mit schriftlicher Freigabe des Restaurants oder frei lizenzierte Fotos. Keine Fotos von Google, Instagram oder Bewertungsportalen ohne Freigabe. Laut Design System: echte Gerichte bei Tageslicht, nie glutenhaltige Lebensmittel als Deko.
+
 ## Design System
 
 Farben, Schriften, Abstände, Radien und Schatten kommen nur aus den Variablen in `src/styles/tokens.css`. Feste Werte in `src/styles/global.css` gibt es nur dort, wo das Design System sie selbst vorgibt (1px-Ränder, 2px-Fokusring, Mobil-Schriftgrößen, Breakpoints).
@@ -58,7 +74,8 @@ Abweichung: Die Schriften (Fraunces, Atkinson Hyperlegible Next) liegen auf dem 
 ## Datenschutz
 
 - Keine Cookies, kein localStorage, kein Tracking.
-- Die Karte lädt erst nach Klick auf „Karte laden“ (Einwilligung, gilt nur für den Seitenaufruf). Vorher geht keine Anfrage an `tile.openstreetmap.org`.
+- Die Karte lädt erst nach Klick auf „Karte laden“. Vorher geht keine Anfrage an `tile.openstreetmap.org`.
+- Nach dem Klick steht `aehrlich:karte` im sessionStorage, bis der Tab geschlossen wird. Der Hinweis vor dem Klick sagt das (Einwilligung nach § 25 Abs. 1 TDDDG). Widerruf über „Karte ausblenden“ unter jeder Karte oder auf der Datenschutzseite.
 - Wer einen neuen Dienst einbindet (Statistik, Formular, eingebettete Inhalte), muss `src/pages/datenschutz.astro` anpassen.
 
 ## Vor dem Livegang

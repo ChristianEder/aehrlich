@@ -1,0 +1,68 @@
+{
+  "name": "Das Metta",
+  "level": "caution",
+  "levelReason": "Laut Presse und Gästen ist alles glutenfrei und vegan. Eine eigene Angabe des Cafés haben wir noch nicht gefunden.",
+  "category": "Café",
+  "district": "Maxvorstadt",
+  "address": {
+    "street": "Barer Straße 48",
+    "postalCode": "80799",
+    "city": "München"
+  },
+  "geo": { "lat": 48.149646, "lng": 11.57261 },
+  "summary": "Kleines Café für Frühstück, Lunch und Süßes, komplett glutenfrei und vegan, sogar mit Brezn.",
+  "features": ["komplett-glutenfrei"],
+  "facts": [
+    {
+      "text": "Ein Stadtmagazin berichtet: Hinter der Theke ist alles glutenfrei und vegan.",
+      "sources": ["1000things"]
+    },
+    {
+      "text": "Laut Stadtmagazin beliefert die glutenfreie Bäckerei echt jetzt das Café.",
+      "sources": ["1000things"]
+    },
+    {
+      "text": "Für ein Event im Januar 2026 beschreibt die Bäckerei echt jetzt das Café als komplett glutenfrei und vegan.",
+      "sources": ["rausgegangen"]
+    },
+    {
+      "text": "Gäste mit Zöliakie bestätigen auf Plattformen für glutenfreies Essen, dass alles glutenfrei ist.",
+      "sources": ["fmgf", "gluto"]
+    },
+    {
+      "text": "Gäste berichten, dass das Café keine Toilette hat.",
+      "sources": ["gluto"]
+    }
+  ],
+  "verification": { "date": "2026-12-12", "method": "online" },
+  "sources": [
+    {
+      "id": "1000things",
+      "title": "1000things: Die besten glutenfreien Food Spots in München",
+      "url": "https://www.1000thingsmagazine.com/de/a/2148208/glutenfrei-muenchen/",
+      "kind": "presse",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "rausgegangen",
+      "title": "Rausgegangen: Veganuary Brunch Deluxe im Café Metta (Text von echt jetzt)",
+      "url": "https://rausgegangen.de/en/events/veganuary-brunch-deluxe-0",
+      "kind": "presse",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "fmgf",
+      "title": "Find Me Gluten Free: Das Metta",
+      "url": "https://www.findmeglutenfree.com/biz/das-metta/5181889012432896",
+      "kind": "community",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "gluto",
+      "title": "Gluto: Das METTA – glutenfrei und vegan",
+      "url": "https://www.glutoapp.com/en/place/28201/das-metta-glutenfrei-und-vegan",
+      "kind": "community",
+      "accessed": "2026-12-12"
+    }
+  ]
+}

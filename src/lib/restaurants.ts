@@ -3,6 +3,8 @@
  * beim Build gegen ein Schema. Ein Fehler in einer Datei bricht den
  * Build ab und nennt Datei und Feld.
  */
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { z } from 'zod';
 import {
   FEATURES,
@@ -57,6 +59,20 @@ export const restaurantSchema = z
       })
       .strict(),
     website: z.url().optional(),
+    /**
+     * Foto nur mit geklärten Rechten: eigenes Foto, schriftliche Freigabe des Restaurants
+     * oder freie Lizenz. Datei liegt in public/fotos/.
+     */
+    image: z
+      .object({
+        file: z.string().regex(/^[a-z0-9-]+\.(jpg|jpeg|png|webp|avif)$/),
+        alt: z.string().min(10),
+        credit: z.string().min(2),
+        license: z.string().min(2),
+        sourceUrl: z.url().optional(),
+      })
+      .strict()
+      .optional(),
     summary: z.string().min(10).max(200),
     features: z.array(enumOf<Feature>(FEATURES)).default([]),
     facts: z.array(factSchema).min(1),
@@ -93,6 +109,10 @@ export const restaurantSchema = z
         path: ['level'],
         message: '"safe" braucht mindestens eine Quelle vom Typ "betrieb".',
       });
+    }
+    // Fotos müssen wirklich im Repo liegen.
+    if (r.image && !existsSync(join(process.cwd(), 'public', 'fotos', r.image.file))) {
+      ctx.addIssue({ code: 'custom', path: ['image', 'file'], message: `public/fotos/${r.image.file} fehlt.` });
     }
     // Ton-Regel aus dem Design System: nie „100 % sicher“.
     if (/100\s*%\s*sicher/i.test(JSON.stringify(r))) {

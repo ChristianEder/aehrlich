@@ -1,5 +1,6 @@
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import { hasMapConsent, revokeMapConsent, saveMapConsent } from './consent';
 
 type Point = {
   id: string;
@@ -49,12 +50,33 @@ function popup(point: Point, root: HTMLElement): HTMLElement {
   return wrap;
 }
 
-function initMap(root: HTMLElement, canvas: HTMLElement) {
+/**
+ * Restaurants an derselben Adresse (z. B. zwei Lokale in einem Haus) würden sich
+ * genau überdecken. Wir schieben ihre Marker nur in der Darstellung nebeneinander;
+ * die Koordinaten bleiben unverändert.
+ */
+function pixelOffsets(points: Point[], tap: number): Map<string, number> {
+  const groups = new Map<string, Point[]>();
+  for (const p of points) {
+    const key = `${p.lat.toFixed(4)},${p.lng.toFixed(4)}`;
+    groups.set(key, [...(groups.get(key) ?? []), p]);
+  }
+  const offsets = new Map<string, number>();
+  for (const group of groups.values()) {
+    group.forEach((p, i) => offsets.set(p.id, (i - (group.length - 1) / 2) * tap * 1.1));
+  }
+  return offsets;
+}
+
+type MapHandle = { destroy: () => void };
+
+function createMap(root: HTMLElement, canvas: HTMLElement): MapHandle | null {
   const data = root.querySelector('script[type="application/json"]');
-  if (!data?.textContent) return;
+  if (!data?.textContent) return null;
 
   const points: Point[] = JSON.parse(data.textContent);
   const tap = tapSize();
+  const offsets = pixelOffsets(points, tap);
 
   const map = L.map(canvas, { scrollWheelZoom: false });
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -68,12 +90,13 @@ function initMap(root: HTMLElement, canvas: HTMLElement) {
   const markers = new Map<string, L.Marker>();
   for (const point of points) {
     const pin = root.querySelector<HTMLTemplateElement>(`template[data-pin="${point.level}"]`);
+    const shift = offsets.get(point.id) ?? 0;
     const icon = L.divIcon({
       html: pin?.innerHTML ?? '',
       className: 'pin-wrap',
       iconSize: [tap, tap],
-      iconAnchor: [tap / 2, tap / 2],
-      popupAnchor: [0, -tap / 2],
+      iconAnchor: [tap / 2 - shift, tap / 2],
+      popupAnchor: [shift, -tap / 2],
     });
     const marker = L.marker([point.lat, point.lng], {
       icon,
@@ -113,35 +136,58 @@ function initMap(root: HTMLElement, canvas: HTMLElement) {
   if (lastFilter) applyFilter(lastFilter);
   else fit([...markers.values()]);
 
-  document.addEventListener(FILTER_EVENT, (event) => {
-    applyFilter((event as CustomEvent<FilterDetail>).detail.ids);
-  });
+  const onFilter = (event: Event) => applyFilter((event as CustomEvent<FilterDetail>).detail.ids);
+  document.addEventListener(FILTER_EVENT, onFilter);
 
-  return map;
+  return {
+    destroy: () => {
+      document.removeEventListener(FILTER_EVENT, onFilter);
+      map.remove();
+    },
+  };
 }
 
 /**
- * Zeigt zuerst den Hinweis mit „Karte laden“. Erst nach dem Klick lädt Leaflet
- * die Kacheln von OpenStreetMap. Die Einwilligung gilt nur für diesen Seitenaufruf;
- * es wird nichts im Browser gespeichert.
+ * Ohne Einwilligung: Hinweis mit „Karte laden“. Vorher geht keine Anfrage an die
+ * Kachel-Server. Mit Einwilligung (in diesem Tab schon geklickt): Karte lädt sofort.
  */
 export function initMaps() {
   document.querySelectorAll<HTMLElement>('[data-map]').forEach((root) => {
     const consent = root.querySelector<HTMLElement>('[data-map-consent]');
-    const button = root.querySelector<HTMLButtonElement>('[data-map-load]');
+    const loadButton = root.querySelector<HTMLButtonElement>('[data-map-load]');
+    const loaded = root.querySelector<HTMLElement>('[data-map-loaded]');
+    const hideButton = root.querySelector<HTMLButtonElement>('[data-map-hide]');
     const canvas = root.querySelector<HTMLElement>('.map__canvas');
-    if (!consent || !button || !canvas) return;
+    if (!consent || !loadButton || !loaded || !hideButton || !canvas) return;
 
-    consent.hidden = false;
-    button.addEventListener(
-      'click',
-      () => {
-        consent.hidden = true;
-        canvas.hidden = false;
-        const map = initMap(root, canvas);
-        map?.getContainer().focus();
-      },
-      { once: true },
-    );
+    let handle: MapHandle | null = null;
+
+    const show = (focus: boolean) => {
+      consent.hidden = true;
+      loaded.hidden = false;
+      handle = createMap(root, canvas);
+      if (focus) canvas.focus();
+    };
+
+    const hide = () => {
+      handle?.destroy();
+      handle = null;
+      loaded.hidden = true;
+      consent.hidden = false;
+      loadButton.focus();
+    };
+
+    loadButton.addEventListener('click', () => {
+      saveMapConsent();
+      show(true);
+    });
+
+    hideButton.addEventListener('click', () => {
+      revokeMapConsent();
+      hide();
+    });
+
+    if (hasMapConsent()) show(false);
+    else consent.hidden = false;
   });
 }

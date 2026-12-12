@@ -1,0 +1,54 @@
+---
+/**
+ * Hero-Bild nach dem Cover des Design Systems „Ährlich“:
+ * Salbeigrüner Block, Tint, Weizengold, Tinte, dazu eine abstrakte Ähre aus Körner-Pillen.
+ * Nur Markenfarben über Variablen. Rein dekorativ.
+ */
+const pairs = (x: number, ys: number[]) => ys.flatMap((y) => [
+  { x, y, r: -28 },
+  { x: x + 24, y, r: 28 },
+]);
+const left = [...pairs(88, [200, 168, 136, 104, 72]), { x: 100, y: 44, r: 0 }];
+const right = [...pairs(404, [208, 176, 144]), { x: 416, y: 116, r: 0 }];
+---
+
+<div class="hero-art" aria-hidden="true">
+  <svg viewBox="0 0 480 288">
+    <rect class="hero-art__blk art-fill--brand" x="24" y="-24" width="168" height="288" rx="12" />
+    <rect class="hero-art__blk art-fill--tint" x="208" y="40" width="128" height="48" rx="12" />
+    <rect class="hero-art__blk art-fill--gold" x="208" y="104" width="128" height="160" rx="12" />
+    <rect class="hero-art__blk art-fill--deep" x="352" y="40" width="152" height="224" rx="12" />
+    {
+      [...left, ...right].map((k) => (
+        <rect
+          class="art-kernel hero-art__kernel"
+          x={k.x}
+          y={k.y}
+          width="16"
+          height="32"
+          rx="8"
+          transform={k.r ? `rotate(${k.r} ${k.x + 8} ${k.y + 16})` : undefined}
+        />
+      ))
+    }
+  </svg>
+</div>
+
+<style>
+  .hero-art {
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+  }
+  .hero-art svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .hero-art__blk {
+    rx: var(--radius-md);
+  }
+  .hero-art__kernel {
+    rx: var(--space-sm);
+  }
+</style>

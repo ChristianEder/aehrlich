@@ -1,0 +1,153 @@
+---
+/**
+ * Bildfläche für Karten und Detailseiten.
+ * Gibt es ein Foto mit geklärten Rechten, wird es gezeigt. Sonst eine geometrische
+ * Komposition im Stil des Design-System-Covers: Farbblöcke plus Körner-Pillen in Weizengold.
+ */
+import Icon from './Icon.astro';
+import { categoryIcon, seedNumber } from '../lib/art';
+import { url } from '../lib/format';
+
+interface Props {
+  seed: string;
+  category: string;
+  image?: { file: string; alt: string };
+  size?: 'card' | 'banner';
+}
+
+const { seed, category, image, size = 'card' } = Astro.props;
+const icon = categoryIcon(category);
+
+type Block = { c: 'brand' | 'tint' | 'gold' | 'deep'; x: number; y: number; w: number; h: number };
+type Kernel = { x: number; y: number; r: number };
+type Variant = { bg: 'muted' | 'tint'; blocks: Block[]; kernels: Kernel[] };
+
+// Raster: Seiten in Vielfachen von 8, Ecken radius-md, Körner 8×16 wie im Cover (halbiert).
+const variants: Variant[] = [
+  {
+    bg: 'muted',
+    blocks: [
+      { c: 'brand', x: 24, y: -24, w: 72, h: 120 },
+      { c: 'tint', x: 112, y: 24, w: 96, h: 40 },
+      { c: 'gold', x: 112, y: 80, w: 96, h: 64 },
+      { c: 'deep', x: 224, y: 16, w: 120, h: 128 },
+    ],
+    kernels: [
+      { x: 44, y: 56, r: -28 }, { x: 56, y: 56, r: 28 }, { x: 44, y: 40, r: -28 }, { x: 56, y: 40, r: 28 },
+      { x: 50, y: 22, r: 0 }, { x: 264, y: 88, r: -28 }, { x: 276, y: 88, r: 28 }, { x: 270, y: 70, r: 0 },
+    ],
+  },
+  {
+    bg: 'tint',
+    blocks: [
+      { c: 'gold', x: -16, y: 48, w: 120, h: 96 },
+      { c: 'brand', x: 120, y: -24, w: 88, h: 104 },
+      { c: 'deep', x: 224, y: 56, w: 72, h: 88 },
+    ],
+    kernels: [
+      { x: 152, y: 40, r: -28 }, { x: 164, y: 40, r: 28 }, { x: 158, y: 20, r: 0 },
+      { x: 252, y: 96, r: -28 }, { x: 264, y: 96, r: 28 },
+    ],
+  },
+  {
+    bg: 'muted',
+    blocks: [
+      { c: 'deep', x: -24, y: -24, w: 112, h: 96 },
+      { c: 'gold', x: 104, y: 40, w: 72, h: 104 },
+      { c: 'brand', x: 192, y: -32, w: 72, h: 112 },
+      { c: 'tint', x: 280, y: 48, w: 64, h: 48 },
+    ],
+    kernels: [
+      { x: 30, y: 24, r: -28 }, { x: 42, y: 24, r: 28 }, { x: 36, y: 6, r: 0 },
+      { x: 220, y: 40, r: -28 }, { x: 232, y: 40, r: 28 }, { x: 226, y: 22, r: 0 },
+    ],
+  },
+  {
+    bg: 'tint',
+    blocks: [
+      { c: 'brand', x: 24, y: 48, w: 200, h: 96 },
+      { c: 'gold', x: 240, y: -24, w: 64, h: 96 },
+      { c: 'deep', x: 240, y: 88, w: 104, h: 56 },
+    ],
+    kernels: [
+      { x: 72, y: 72, r: -28 }, { x: 84, y: 72, r: 28 }, { x: 124, y: 88, r: -28 },
+      { x: 136, y: 88, r: 28 }, { x: 176, y: 72, r: -28 }, { x: 188, y: 72, r: 28 },
+    ],
+  },
+];
+
+const n = seedNumber(seed);
+// Karte: eine Komposition (320×120). Banner: zwei nebeneinander (640×120), damit breite Flächen nicht zu stark zoomen.
+const panels = size === 'banner' ? [variants[n % variants.length], variants[(n + 1) % variants.length]] : [variants[n % variants.length]];
+const width = panels.length * 320;
+---
+
+<div class:list={['art', `art--${size}`]}>
+  {
+    image ? (
+      <img class="art__photo" src={url(`/fotos/${image.file}`)} alt={image.alt} loading="lazy" />
+    ) : (
+      <svg class="art__svg" viewBox={`0 0 ${width} 120`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        {panels.map((variant, i) => (
+          <g transform={`translate(${i * 320} 0)`}>
+            <rect class={`art-fill--${variant.bg}`} x="0" y="0" width="320" height="120" />
+            {variant.blocks.map((b) => (
+              <rect class={`art-blk art-fill--${b.c}`} x={b.x} y={b.y} width={b.w} height={b.h} rx="12" />
+            ))}
+            {variant.kernels.map((k) => (
+              <rect
+                class="art-kernel"
+                x={k.x}
+                y={k.y}
+                width="8"
+                height="16"
+                rx="4"
+                transform={`rotate(${k.r} ${k.x + 4} ${k.y + 8})`}
+              />
+            ))}
+          </g>
+        ))}
+      </svg>
+    )
+  }
+  <span class="art__icon" aria-hidden="true"><Icon name={icon} size={24} /></span>
+</div>
+
+<style is:global>
+  .art {
+    position: relative;
+  }
+  .art__svg,
+  .art__photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 8 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+  }
+  .art--banner .art__svg,
+  .art--banner .art__photo {
+    aspect-ratio: 8 / 3;
+  }
+  @media (min-width: 720px) {
+    .art--banner .art__svg,
+    .art--banner .art__photo {
+      aspect-ratio: 16 / 3;
+    }
+  }
+  .art__icon {
+    position: absolute;
+    left: var(--space-md);
+    bottom: calc(var(--tap-min) / -2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--tap-min);
+    height: var(--tap-min);
+    border-radius: var(--radius-pill);
+    background: var(--surface-raised);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-card);
+  }
+</style>

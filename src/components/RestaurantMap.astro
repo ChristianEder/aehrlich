@@ -36,7 +36,8 @@ const points = restaurants.map((r) => ({
   <div class="map__consent stack-sm" data-map-consent hidden>
     <Icon name="Map" size={24} />
     <p class="reading">
-      Die Karte kommt von OpenStreetMap. Wenn du sie lädst, geht deine IP-Adresse an deren Server.{' '}
+      Die Karte kommt von OpenStreetMap. Wenn du sie lädst, geht deine IP-Adresse an deren Server. Wir merken uns
+      deine Wahl, bis du diesen Tab schließt.{' '}
       <a href={url('/datenschutz/#karte')}>Mehr dazu im Datenschutz</a>
     </p>
     <button type="button" class="btn btn--primary text-label" data-map-load>
@@ -44,7 +45,13 @@ const points = restaurants.map((r) => ({
       Karte laden
     </button>
   </div>
-  <div class="map__canvas" role="region" aria-label={label} tabindex="-1" hidden></div>
+  <div class="map__loaded" data-map-loaded hidden>
+    <div class="map__canvas" role="region" aria-label={label} tabindex="-1"></div>
+    <button type="button" class="map__hide text-small" data-map-hide>
+      <Icon name="EyeOff" />
+      Karte ausblenden
+    </button>
+  </div>
   <script type="application/json" set:html={JSON.stringify(points)} />
   {
     LEVEL_ORDER.map((level) => (
@@ -94,6 +101,29 @@ const points = restaurants.map((r) => ({
     .map--large .map__consent {
       aspect-ratio: 2 / 1;
     }
+  }
+  .map__loaded {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-xs);
+  }
+  .map__hide {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: var(--tap-min);
+    padding-inline: var(--space-sm);
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: color 150ms ease-out;
+  }
+  .map__hide:hover {
+    color: var(--ink);
+    text-decoration: underline;
   }
   .map__canvas {
     aspect-ratio: 4 / 3;

@@ -1,5 +1,6 @@
 ---
 import SafetyBadge from './SafetyBadge.astro';
+import CardArt from './CardArt.astro';
 import Icon from './Icon.astro';
 import type { Restaurant } from '../lib/restaurants';
 import { url, verifiedText } from '../lib/format';
@@ -13,19 +14,25 @@ const { restaurant: r, headingLevel = 'h3' } = Astro.props;
 const Heading = headingLevel;
 ---
 
-<article class="card card--link restaurant-card stack-sm">
-  <Heading class="text-h3">
-    <a class="card__link" href={url(`/restaurants/${r.id}/`)}>{r.name}</a>
-  </Heading>
-  <p class="text-small muted">{r.category} · {r.district}</p>
-  <div class="restaurant-card__level">
-    <SafetyBadge level={r.level} />
-    <p class="text-small muted">{r.levelReason} {verifiedText(r.verification)}.</p>
+<article class="card card--link restaurant-card">
+  <div class="restaurant-card__art">
+    <CardArt seed={r.id} category={r.category} image={r.image} />
   </div>
-  <p class="text-small restaurant-card__address">
-    <Icon name="MapPin" />
-    <span>{r.address.street}, {r.address.postalCode} {r.address.city}</span>
-  </p>
+  <div class="restaurant-card__body stack-sm">
+    <p class="text-small muted">{r.category} · {r.district}</p>
+    <Heading class="text-h3">
+      <a class="card__link" href={url(`/restaurants/${r.id}/`)}>{r.name}</a>
+    </Heading>
+    <p class="text-small">{r.summary}</p>
+    <div class="restaurant-card__level">
+      <SafetyBadge level={r.level} />
+      <p class="text-small muted">{r.levelReason} {verifiedText(r.verification)}.</p>
+    </div>
+    <p class="text-small restaurant-card__address">
+      <Icon name="MapPin" />
+      <span>{r.address.street}</span>
+    </p>
+  </div>
 </article>
 
 <style>
@@ -33,12 +40,25 @@ const Heading = headingLevel;
     height: 100%;
     display: flex;
     flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+  }
+  .restaurant-card__art :global(.art__svg),
+  .restaurant-card__art :global(.art__photo) {
+    border-radius: 0;
+  }
+  .restaurant-card__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-lg) var(--space-md) var(--space-md);
   }
   .restaurant-card__level {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-xs);
+    padding-top: var(--space-xs);
   }
   .restaurant-card__address {
     display: flex;

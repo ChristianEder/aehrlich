@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import SafetyBadge from '../../components/SafetyBadge.astro';
 import RestaurantMap from '../../components/RestaurantMap.astro';
 import Icon from '../../components/Icon.astro';
+import CardArt from '../../components/CardArt.astro';
 import { restaurants, type Restaurant } from '../../lib/restaurants';
 import { FEATURES, SOURCE_KINDS } from '../../lib/levels';
 import { formatDate, url, verifiedText } from '../../lib/format';
@@ -31,10 +32,12 @@ const osmRoute = `https://www.openstreetmap.org/?mlat=${r.geo.lat}&mlon=${r.geo.
         </a>
       </p>
 
-      <header class="stack reading">
+      <CardArt seed={r.id} category={r.category} image={r.image} size="banner" />
+
+      <header class="stack reading detail-head">
         <div class="stack-sm">
+          <p class="eyebrow text-label">{r.category} · {r.district}</p>
           <h1 class="text-h1">{r.name}</h1>
-          <p class="muted">{r.category} · {r.district}</p>
         </div>
         <div class="level stack-sm">
           <SafetyBadge level={r.level} size="lg" />
@@ -115,6 +118,21 @@ const osmRoute = `https://www.openstreetmap.org/?mlat=${r.geo.lat}&mlon=${r.geo.
                 ))
               }
             </ul>
+            {
+              r.image && (
+                <p class="text-small muted">
+                  Foto: {r.image.credit}, {r.image.license}
+                  {r.image.sourceUrl && (
+                    <>
+                      {' · '}
+                      <a href={r.image.sourceUrl} rel="noopener" target="_blank">
+                        Quelle des Fotos
+                      </a>
+                    </>
+                  )}
+                </p>
+              )
+            }
           </section>
         </div>
 
@@ -146,6 +164,9 @@ const osmRoute = `https://www.openstreetmap.org/?mlat=${r.geo.lat}&mlon=${r.geo.
 </Base>
 
 <style>
+  .detail-head {
+    padding-top: var(--space-md);
+  }
   .back-link {
     display: inline-flex;
     align-items: center;

@@ -2,63 +2,83 @@
 import Base from '../layouts/Base.astro';
 import SafetyBadge from '../components/SafetyBadge.astro';
 import RestaurantCard from '../components/RestaurantCard.astro';
+import HeroArt from '../components/HeroArt.astro';
 import Icon from '../components/Icon.astro';
 import { LEVELS, LEVEL_ORDER } from '../lib/levels';
 import { restaurants } from '../lib/restaurants';
 import { url } from '../lib/format';
+import einkaufen from '../data/einkaufen.json';
 
-const highlights = restaurants.filter((r) => r.level === 'safe').slice(0, 3);
+// Startseite: nur, was komplett glutenfrei UND „Geprüft sicher“ ist.
+const highlights = restaurants
+  .filter((r) => r.level === 'safe' && r.features.includes('komplett-glutenfrei'))
+  .slice(0, 3);
+const swaps = einkaufen.alternativen.filter((a) =>
+  ['Sojasauce', 'Paniermehl', 'Bier', 'Haferflocken'].includes(a.statt),
+);
 ---
 
 <Base title="Ährlich">
-  <section class="section">
-    <div class="container hero stack-lg">
-      <div class="stack reading">
-        <h1 class="text-display">Sicher essen mit Zöliakie</h1>
-        <p class="text-h2 hero__tagline">ährlich geprüft.</p>
-        <p>
-          Ährlich zeigt dir geprüfte Restaurants in München und hilft dir beim Einkaufen. Bei jedem Eintrag siehst
-          du, was wir geprüft haben, woher die Angaben stammen und wann wir geprüft haben.
+  <section class="section hero">
+    <div class="container hero__grid">
+      <div class="hero__text stack-lg">
+        <div class="stack">
+          <p class="eyebrow text-label">Glutenfrei in München</p>
+          <h1 class="text-display">Sicher essen mit Zöliakie</h1>
+          <p class="text-h2 hero__tagline">ährlich geprüft.</p>
+        </div>
+        <p class="reading">
+          Essen gehen, ohne vorher eine Stunde zu recherchieren. Wir zeigen dir geprüfte Restaurants und Cafés in
+          München und sagen dir bei jedem Eintrag, was wir wissen, woher und seit wann.
         </p>
+        <div class="btn-row">
+          <a class="btn btn--primary text-label" href={url('/restaurants/')}>
+            <Icon name="MapPin" />
+            Restaurant finden
+          </a>
+          <a class="btn btn--secondary text-label" href={url('/einkaufen/')}>
+            <Icon name="ShoppingBasket" />
+            Einkaufshilfe öffnen
+          </a>
+        </div>
       </div>
-      <div class="btn-row">
-        <a class="btn btn--primary text-label" href={url('/restaurants/')}>
-          <Icon name="MapPin" />
-          Restaurant finden
-        </a>
-        <a class="btn btn--secondary text-label" href={url('/einkaufen/')}>
-          <Icon name="ShoppingBasket" />
-          Einkaufshilfe öffnen
-        </a>
-      </div>
+      <HeroArt />
     </div>
   </section>
 
   <section class="section band" aria-labelledby="stufen">
     <div class="container stack-lg">
       <div class="stack-sm reading">
+        <p class="eyebrow text-label">So liest du Ährlich</p>
         <h2 id="stufen" class="text-h2">Drei Stufen, klar erklärt</h2>
-        <p>Jedes Restaurant bekommt eine Stufe. Daneben steht immer, warum sie gilt.</p>
+        <p>Jedes Restaurant bekommt eine Stufe. Daneben steht immer, warum sie gilt und wann wir geprüft haben.</p>
       </div>
-      <ul role="list" class="grid">
+      <ol role="list" class="grid levels">
         {
           LEVEL_ORDER.map((level) => (
-            <li class="card stack-sm">
+            <li class="card stack">
               <SafetyBadge level={level} size="lg" />
               <p>{LEVELS[level].summary}</p>
             </li>
           ))
         }
-      </ul>
+      </ol>
       <p><a href={url('/so-pruefen-wir/')}>Prüfkriterien lesen</a></p>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="geprueft">
+  <section class="section" aria-labelledby="komplett">
     <div class="container stack-lg">
-      <div class="stack-sm reading">
-        <h2 id="geprueft" class="text-h2">Komplett glutenfrei in München</h2>
-        <p>Hier ist das ganze Angebot glutenfrei. Alle anderen Orte findest du auf der Karte.</p>
+      <div class="section-head">
+        <div class="stack-sm reading">
+          <p class="eyebrow text-label">Ganz ohne Gluten</p>
+          <h2 id="komplett" class="text-h2">Hier ist das ganze Angebot glutenfrei</h2>
+          <p>Cafés und Restaurants, in denen es kein Gericht mit Gluten gibt. Frag trotzdem nach, wenn du unsicher bist.</p>
+        </div>
+        <a class="btn btn--secondary text-label" href={url('/restaurants/')}>
+          Alle {restaurants.length} Orte ansehen
+          <Icon name="ArrowRight" />
+        </a>
       </div>
       <ul role="list" class="grid">
         {
@@ -69,25 +89,62 @@ const highlights = restaurants.filter((r) => r.level === 'safe').slice(0, 3);
           ))
         }
       </ul>
-      <p><a href={url('/restaurants/')}>Alle {restaurants.length} Restaurants ansehen</a></p>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Tipp">
+    <div class="container">
+      <figure class="tip">
+        <blockquote class="text-h2">Sag bei jeder Bestellung, dass du Zöliakie hast. Auch dort, wo alles passt.</blockquote>
+        <figcaption class="text-small muted">
+          Küchen ändern Rezepte, Lieferanten und Personal. Eine Frage kostet nichts.
+        </figcaption>
+      </figure>
     </div>
   </section>
 
   <section class="section band" aria-labelledby="einkaufen">
-    <div class="container stack reading">
-      <h2 id="einkaufen" class="text-h2">Im Supermarkt</h2>
-      <p>
-        Nudeln, Mehl, Sojasauce: Für viele Lebensmittel gibt es eine glutenfreie Alternative. Wir zeigen dir, wozu du
-        greifen kannst und worauf du auf dem Etikett achten musst.
-      </p>
-      <div class="btn-row">
-        <a class="btn btn--secondary text-label" href={url('/einkaufen/')}>Alternativen ansehen</a>
+    <div class="container shop">
+      <div class="stack reading">
+        <p class="eyebrow text-label">Im Supermarkt</p>
+        <h2 id="einkaufen" class="text-h2">Statt … greif zu …</h2>
+        <p>
+          Für die meisten Lebensmittel mit Gluten gibt es eine Alternative. Wir zeigen dir, wozu du greifen kannst und
+          worauf du auf dem Etikett achten musst.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--secondary text-label" href={url('/einkaufen/')}>Alle Alternativen ansehen</a>
+        </div>
       </div>
+      <ul role="list" class="swaps card">
+        {
+          swaps.map((s) => (
+            <li class="swap">
+              <span class="text-small muted">Statt {s.statt}</span>
+              <span class="swap__pick text-h3">
+                <Icon name="ArrowRight" />
+                <span>{s.greifzu}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 </Base>
 
 <style>
+  .hero__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+    align-items: center;
+  }
+  @media (min-width: 1040px) {
+    .hero__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
   .hero__tagline {
     color: var(--ink-muted);
     text-decoration: underline;
@@ -95,5 +152,75 @@ const highlights = restaurants.filter((r) => r.level === 'safe').slice(0, 3);
     text-decoration-thickness: var(--space-xs);
     text-underline-offset: var(--space-xs);
     width: fit-content;
+  }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-md);
+  }
+
+  .tip {
+    margin: 0;
+    padding: var(--space-xl) var(--space-lg);
+    border-radius: var(--radius-md);
+    background: var(--brand-soft);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    text-align: center;
+    align-items: center;
+  }
+  .tip blockquote {
+    margin: 0;
+    max-width: var(--reading-max);
+    color: var(--ink);
+  }
+  .tip blockquote::before {
+    content: "";
+    display: block;
+    width: var(--space-sm);
+    height: var(--space-md);
+    margin: 0 auto var(--space-md);
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    transform: rotate(28deg);
+  }
+
+  .shop {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+    align-items: center;
+  }
+  @media (min-width: 1040px) {
+    .shop {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+  .swaps {
+    list-style: none;
+    margin: 0;
+    padding: var(--space-sm) var(--space-lg);
+  }
+  .swap {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding-block: var(--space-md);
+  }
+  .swap + .swap {
+    border-top: 1px solid var(--line);
+  }
+  .swap__pick {
+    display: flex;
+    gap: var(--space-sm);
+  }
+  .swap__pick :global(svg) {
+    flex: none;
+    color: var(--brand);
+    margin-top: var(--space-xs);
   }
 </style>

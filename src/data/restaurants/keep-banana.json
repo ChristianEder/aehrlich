@@ -1,0 +1,58 @@
+{
+  "name": "Keep Banana",
+  "level": "caution",
+  "levelReason": "Laut Stadtmagazin ist alles vegan und glutenfrei. Ein anderer Bericht erwähnt Croissants, und eine Angabe des Betriebs haben wir nicht gefunden.",
+  "category": "Café & Eis",
+  "district": "Altstadt",
+  "address": {
+    "street": "Sendlinger Straße 49",
+    "postalCode": "80331",
+    "city": "München"
+  },
+  "geo": { "lat": 48.133931, "lng": 11.567861 },
+  "website": "https://instagram.com/keep.banana",
+  "summary": "Softeis und Bananenbrot aus geretteten Bananen, vegan und ohne Zucker, direkt am Sendlinger Tor.",
+  "features": [],
+  "facts": [
+    {
+      "text": "Ein Stadtmagazin berichtet: Alle Produkte sind pflanzlich und glutenfrei.",
+      "sources": ["inmuenchen"]
+    },
+    {
+      "text": "Gäste berichten, dass das Team gut informiert ist und auf Kontakt mit Gluten achtet.",
+      "sources": ["fmgf"]
+    },
+    {
+      "text": "Ein anderer Bericht erwähnt vegane Croissants, sagt aber nicht, ob sie glutenfrei sind. Frag bei Croissants und essbaren Waffelbechern nach.",
+      "sources": ["rausgegangen"]
+    },
+    {
+      "text": "Die Eissorten wechseln jede Woche.",
+      "sources": ["inmuenchen"]
+    }
+  ],
+  "verification": { "date": "2026-12-12", "method": "online" },
+  "sources": [
+    {
+      "id": "inmuenchen",
+      "title": "IN München: Keep Banana – veganes Gelato aus geretteten Bananen",
+      "url": "https://www.in-muenchen.de/?p=1105138",
+      "kind": "presse",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "rausgegangen",
+      "title": "Rausgegangen: Vegan ice cream, banana bread & coffee: Keep Banana",
+      "url": "https://rausgegangen.de/en/blog/keep-banana-muenchen/",
+      "kind": "presse",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "fmgf",
+      "title": "Find Me Gluten Free: Keep Bañana",
+      "url": "https://www.findmeglutenfree.com/biz/keep-banana/6645712068149248",
+      "kind": "community",
+      "accessed": "2026-12-12"
+    }
+  ]
+}

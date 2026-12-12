@@ -3,16 +3,19 @@ import { url } from '../lib/format';
 ---
 
 <footer class="site-footer band">
-  <div class="container site-footer__inner text-small">
-    <div class="stack-sm reading">
-      <p><strong>Ährlich</strong> · Sicher essen mit Zöliakie – ährlich geprüft.</p>
-      <p class="muted">
-        Wir prüfen sorgfältig, aber Küchen und Rezepte ändern sich. Sag bei jeder Bestellung, dass du Zöliakie
-        hast. Ährlich ersetzt keine ärztliche Beratung.
+  <div class="container site-footer__inner">
+    <div class="stack reading">
+      <p class="text-h1 site-footer__mark">Ährlich</p>
+      <p>Sicher essen mit Zöliakie – ährlich geprüft.</p>
+      <p class="text-small muted">
+        Wir prüfen sorgfältig, aber Küchen und Rezepte ändern sich. Sag bei jeder Bestellung, dass du Zöliakie hast.
+        Ährlich ersetzt keine ärztliche Beratung.
       </p>
     </div>
-    <nav aria-label="Rechtliches">
+    <nav aria-label="Weitere Seiten" class="text-small">
       <ul role="list" class="site-footer__links">
+        <li><a href={url('/restaurants/')}>Restaurants</a></li>
+        <li><a href={url('/einkaufen/')}>Einkaufen</a></li>
         <li><a href={url('/so-pruefen-wir/')}>So prüfen wir</a></li>
         <li><a href={url('/impressum/')}>Impressum</a></li>
         <li><a href={url('/datenschutz/')}>Datenschutz</a></li>
@@ -27,12 +30,21 @@ import { url } from '../lib/format';
     flex-wrap: wrap;
     justify-content: space-between;
     gap: var(--space-lg);
-    padding-block: var(--space-lg);
+    padding-block: var(--space-xl);
+  }
+  .site-footer__mark::after {
+    content: "";
+    display: inline-block;
+    width: var(--space-sm);
+    height: var(--space-md);
+    margin-left: var(--space-sm);
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    transform: rotate(28deg);
   }
   .site-footer__links {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0 var(--space-md);
+    flex-direction: column;
   }
   .site-footer__links a {
     display: inline-flex;

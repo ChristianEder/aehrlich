@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
  * - keine Cookies, kein localStorage, kein Tracking, keine Nutzerkonten
  * - Schriften und Skripte liegen auf GitHub Pages (kein Google Fonts, kein externes CDN)
  * - Kartenkacheln von der OpenStreetMap Foundation erst nach Klick auf „Karte laden“
+ * - nach dem Klick ein Eintrag im sessionStorage („aehrlich:karte“), bis der Tab geschlossen wird
  * Bei jeder technischen Änderung (neue Dienste, Formulare, Statistik) diese Seite anpassen.
  */
 const email = 'christian.johann.eder@googlemail.com';
@@ -21,9 +22,9 @@ const email = 'christian.johann.eder@googlemail.com';
       <section class="stack-sm">
         <h2 class="text-h2">Kurz gesagt</h2>
         <p>
-          Ährlich setzt keine Cookies, speichert nichts in deinem Browser, nutzt kein Tracking und hat keine
-          Nutzerkonten. Die Schriften liegen auf unserem eigenen Server. Daten an andere gehen nur an unseren Hoster
-          GitHub und, wenn du die Karte lädst, an OpenStreetMap.
+          Ährlich setzt keine Cookies, nutzt kein Tracking und hat keine Nutzerkonten. Die Schriften liegen auf
+          unserem eigenen Server. Daten an andere gehen nur an unseren Hoster GitHub und, wenn du die Karte lädst, an
+          OpenStreetMap. Nur wenn du die Karte lädst, merkt sich dein Browser das, bis du den Tab schließt.
         </p>
       </section>
 
@@ -74,13 +75,31 @@ const email = 'christian.johann.eder@googlemail.com';
           Angemessenheitsbeschluss der EU-Kommission.
         </p>
         <p>
-          Rechtsgrundlage ist deine Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO). Sie gilt nur für die
-          Seite, auf der du geklickt hast. Wir speichern deine Entscheidung nicht. Rufst du eine andere Seite auf,
-          lädt die Karte dort erst nach einem neuen Klick. Mehr dazu in der{' '}
+          Rechtsgrundlage ist deine Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO). Mehr dazu in der{' '}
           <a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener"
             >Datenschutzerklärung der OpenStreetMap Foundation</a
           >.
         </p>
+        <p>
+          Damit du nicht auf jeder Seite neu klicken musst, legt dein Browser nach dem Klick einen Eintrag im
+          Sitzungsspeicher an (sessionStorage, Name „aehrlich:karte“). Er enthält nur, dass du der Karte zugestimmt
+          hast, und wird gelöscht, sobald du den Tab schließt. Wir bekommen diesen Eintrag nicht. Rechtsgrundlage ist
+          auch hier deine Einwilligung (§ 25 Abs. 1 TDDDG).
+        </p>
+        <p>
+          Du kannst deine Einwilligung jederzeit widerrufen: Klick unter einer Karte auf „Karte ausblenden“ oder hier
+          auf den Button. Dann wird der Eintrag gelöscht, und die Karte lädt erst wieder nach einem neuen Klick.
+        </p>
+        <div class="consent-status note" data-consent-status hidden>
+          <div class="stack-sm">
+            <p data-consent-text aria-live="polite"></p>
+            <div>
+              <button type="button" class="btn btn--secondary text-label" data-consent-revoke>
+                Einwilligung widerrufen
+              </button>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="stack-sm">
@@ -137,6 +156,30 @@ const email = 'christian.johann.eder@googlemail.com';
     </div>
   </section>
 </Base>
+
+<script>
+  import { hasMapConsent, revokeMapConsent } from '../scripts/consent';
+
+  const box = document.querySelector<HTMLElement>('[data-consent-status]');
+  const text = box?.querySelector<HTMLElement>('[data-consent-text]');
+  const button = box?.querySelector<HTMLButtonElement>('[data-consent-revoke]');
+
+  function render() {
+    if (!box || !text || !button) return;
+    const given = hasMapConsent();
+    text.textContent = given
+      ? 'Du hast der Karte in diesem Tab zugestimmt.'
+      : 'Du hast der Karte in diesem Tab nicht zugestimmt. Es ist nichts gespeichert.';
+    button.hidden = !given;
+    box.hidden = false;
+  }
+
+  button?.addEventListener('click', () => {
+    revokeMapConsent();
+    render();
+  });
+  render();
+</script>
 
 <style>
   .rights {

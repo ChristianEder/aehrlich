@@ -1,0 +1,62 @@
+{
+  "name": "Bep Bu",
+  "level": "caution",
+  "levelReason": "Laut Website sind viele Gerichte glutenfrei. Einige enthalten aber Gluten, und zur Zubereitung macht der Betrieb keine Angaben.",
+  "category": "Restaurant (vietnamesisch)",
+  "district": "Maxvorstadt",
+  "address": {
+    "street": "Barer Straße 48",
+    "postalCode": "80799",
+    "city": "München"
+  },
+  "geo": { "lat": 48.149646, "lng": 11.57261 },
+  "website": "http://www.bepbu.info/",
+  "summary": "Vietnamesisches Streetfood mit Pho, Bowls und Frühlingsrollen, vieles davon glutenfrei.",
+  "features": ["kennzeichnung"],
+  "facts": [
+    {
+      "text": "Laut Website sind viele Gerichte vegan und glutenfrei.",
+      "sources": ["website"]
+    },
+    {
+      "text": "Gäste berichten, dass fast alle Gerichte glutenfrei sind und nur wenige Gluten enthalten.",
+      "sources": ["fmgf"]
+    },
+    {
+      "text": "Gäste beschreiben die glutenfreien Gerichte als klar gekennzeichnet.",
+      "sources": ["wanderlog"]
+    },
+    {
+      "text": "Auf einer Plattform für glutenfreies Essen sind sich Gäste nur teilweise sicher, dass die Küche Kontakt mit Gluten vermeidet.",
+      "sources": ["fmgf"]
+    },
+    {
+      "text": "Zu getrennter Zubereitung, Sojasauce und Fritteuse steht nichts auf der Website. Frag bei Frühlingsrollen und Saucen nach.",
+      "sources": ["website"]
+    }
+  ],
+  "verification": { "date": "2026-12-12", "method": "online" },
+  "sources": [
+    {
+      "id": "website",
+      "title": "Website von Bep Bu",
+      "url": "http://www.bepbu.info/",
+      "kind": "betrieb",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "fmgf",
+      "title": "Find Me Gluten Free: Bep Bu",
+      "url": "https://www.findmeglutenfree.com/biz/bep-bu/5409000034795520",
+      "kind": "community",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "wanderlog",
+      "title": "Wanderlog: Bep Bu – Vietnamese Street Food",
+      "url": "https://wanderlog.com/place/details/5184475/bep-bu-vietnamese-street-food",
+      "kind": "community",
+      "accessed": "2026-12-12"
+    }
+  ]
+}

@@ -32,7 +32,7 @@ import { url } from '../../lib/format';
         <div class="filter__chips" role="group" aria-label="Nach Sicherheitsstufe filtern">
           {
             LEVEL_ORDER.map((level) => (
-              <button type="button" class="chip text-label" aria-pressed="true" data-level-chip={level}>
+              <button type="button" class="chip text-label" aria-pressed="false" data-level-chip={level}>
                 <Icon name="Check" class="chip__check" />
                 {LEVELS[level].label}
               </button>

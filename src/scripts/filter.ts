@@ -2,6 +2,8 @@ import { FILTER_EVENT, type FilterDetail } from './map';
 
 /**
  * Filter für die Restaurantliste: Stufen-Chips und „Nur komplett glutenfrei“.
+ * Stufen-Chips: Ist keiner gewählt, gelten alle Stufen. Wer einen Chip antippt,
+ * sieht nur diese Stufe (mehrere Chips: diese Stufen).
  * Blendet Karten in der Liste aus und sagt der Karte per Event, welche Marker sichtbar sind.
  */
 export function initFilter() {
@@ -19,7 +21,8 @@ export function initFilter() {
   const pressed = (chip: HTMLElement | null) => chip?.getAttribute('aria-pressed') === 'true';
 
   function apply() {
-    const levels = new Set(levelChips.filter(pressed).map((chip) => chip.dataset.levelChip));
+    const chosen = levelChips.filter(pressed);
+    const levels = new Set((chosen.length > 0 ? chosen : levelChips).map((chip) => chip.dataset.levelChip));
     const feature = pressed(featureChip) ? featureChip?.dataset.featureChip : undefined;
     const ids: string[] = [];
 
@@ -43,7 +46,7 @@ export function initFilter() {
   }
 
   reset?.addEventListener('click', () => {
-    levelChips.forEach((chip) => chip.setAttribute('aria-pressed', 'true'));
+    levelChips.forEach((chip) => chip.setAttribute('aria-pressed', 'false'));
     featureChip?.setAttribute('aria-pressed', 'false');
     apply();
   });
